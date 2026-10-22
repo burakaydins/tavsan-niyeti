@@ -144,7 +144,7 @@ public struct ContentView: View {
                     .font(.caption2)
                 if preferAI {
                     let quota = QuotaManager.shared.remainingAIQuota
-                    Text(quota > 0 ? "AI (\(quota)/3)" : "AI Doldu")
+                    Text(quota > 0 ? "Özel (\(quota)/3)" : "Hak Doldu")
                         .font(.caption2)
                         .fontWeight(.bold)
                 } else {
@@ -296,7 +296,7 @@ public struct ContentView: View {
                 Spacer()
                 
                 if mani.source == "ai" {
-                    Label("Yapay Zeka", systemImage: "sparkles")
+                    Label("Özel Kısmet", systemImage: "sparkles")
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundColor(.purple)
                 }

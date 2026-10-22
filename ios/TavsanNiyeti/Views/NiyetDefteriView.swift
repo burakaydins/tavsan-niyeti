@@ -114,7 +114,7 @@ public struct NiyetDefteriView: View {
     private var privacyAndKvkkView: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                // Günlük Kota Bilgi Kartı (SRS v2 Madde 5)
+                // Günlük Kota Bilgi Kartı
                 VStack(alignment: .leading, spacing: 8) {
                     HStack {
                         Label("Günlük Kısmet Kotası", systemImage: "chart.bar.fill")
@@ -127,7 +127,7 @@ public struct NiyetDefteriView: View {
                             .foregroundColor(.purple)
                     }
                     
-                    Text("Yapay zeka ile günde 3 adet özel niyet çekebilirsin. Hakların her gece yarısı yenilenir. 500'lük geleneksel mani havuzundan ise dilediğin kadar sınırsız niyet çekebilirsin.")
+                    Text("Günde 3 adet kişiye özel yıldız niyet hakkın bulunur. Hakların her gece yarısı yenilenir. 500'lük geleneksel mani havuzundan ise dilediğin kadar sınırsız niyet çekebilirsin.")
                         .font(.caption)
                         .foregroundColor(.secondary)
                 }
@@ -143,13 +143,13 @@ public struct NiyetDefteriView: View {
                         .foregroundColor(Color(red: 0.35, green: 0.22, blue: 0.15))
                     
                     Text("""
-                    • **Kişisel Veri Gönderilmez:** Uygulama kullanıcı adı, e-posta, konum veya kimlik bilgisi toplamaz. Yapay zekaya (Google Gemini) hiçbir kişisel veri iletilmez.
+                    • **Kişisel Veri Toplanmaz:** Uygulama kullanıcı adı, e-posta, konum veya kimlik bilgisi toplamaz.
                     
-                    • **Yerel Saklama:** Favorilediğiniz maniler ve geçmiş niyetleriniz yalnızca cihazınızda yerel olarak saklanır; hiçbir sunucuya aktarılmaz.
+                    • **Yerel Saklama:** Favorilediğiniz maniler ve geçmiş niyetleriniz yalnızca bu cihazda yerel olarak saklanır; hiçbir sunucuya aktarılmaz.
                     
                     • **Çevrimdışı Çalışma:** Uygulama tamamen internetsiz çalışabilen 500 adetlik gömülü bir halk edebiyatı arşivine sahiptir.
                     
-                    • **Ücretsiz Kültürel Proje:** Bu uygulama geleneksel sokak niyetçiliği kültürünü yaşatmak amacıyla tasarlanmış, kar amacı gütmeyen kültürel bir deneyimdir.
+                    • **Geleneksel Kültür Projesi:** Bu uygulama geleneksel sokak niyetçiliği kültürünü yaşatmak amacıyla tasarlanmış nostaljik bir deneyimdir.
                     """)
                     .font(.footnote)
                     .lineSpacing(4)
@@ -206,7 +206,7 @@ struct ManiRowView: View {
                 .clipShape(Capsule())
                 
                 if mani.source == "ai" {
-                    Label("AI", systemImage: "sparkles")
+                    Label("Özel", systemImage: "sparkles")
                         .font(.caption2)
                         .foregroundColor(.purple)
                 }
