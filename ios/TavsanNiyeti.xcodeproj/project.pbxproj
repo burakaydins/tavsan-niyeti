@@ -15,6 +15,8 @@
 		AA010006 /* maniler.json in Resources */ = {isa = PBXBuildFile; fileRef = BB010006 /* maniler.json */; };
 		AA010007 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB010007 /* Secrets.plist */; };
 		AA010008 /* Secrets.example.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB010008 /* Secrets.example.plist */; };
+		AA010009 /* FavoritesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010009 /* FavoritesManager.swift */; };
+		AA010010 /* NiyetDefteriView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010010 /* NiyetDefteriView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -27,6 +29,8 @@
 		BB010006 /* maniler.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = maniler.json; sourceTree = "<group>"; };
 		BB010007 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
 		BB010008 /* Secrets.example.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.example.plist; sourceTree = "<group>"; };
+		BB010009 /* FavoritesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesManager.swift; sourceTree = "<group>"; };
+		BB010010 /* NiyetDefteriView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NiyetDefteriView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -73,6 +77,7 @@
 			children = (
 				BB010003 /* NiyetService.swift */,
 				BB010004 /* QRCodeGenerator.swift */,
+				BB010009 /* FavoritesManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -81,6 +86,7 @@
 			isa = PBXGroup;
 			children = (
 				BB010005 /* ContentView.swift */,
+				BB010010 /* NiyetDefteriView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -179,6 +185,8 @@
 				AA010003 /* NiyetService.swift in Sources */,
 				AA010004 /* QRCodeGenerator.swift in Sources */,
 				AA010005 /* ContentView.swift in Sources */,
+				AA010009 /* FavoritesManager.swift in Sources */,
+				AA010010 /* NiyetDefteriView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

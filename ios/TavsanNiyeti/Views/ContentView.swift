@@ -3,11 +3,13 @@ import AudioToolbox
 
 public struct ContentView: View {
     @StateObject private var service = NiyetService.shared
+    @StateObject private var favManager = FavoritesManager.shared
     
     @State private var selectedCategory: NiyetCategory = .genel
     @State private var currentMani: Mani? = nil
     @State private var isLoading: Bool = false
     @State private var preferAI: Bool = true
+    @State private var showNotebook: Bool = false
     
     // Animasyon durumları
     @State private var isFlipped: Bool = false
@@ -23,7 +25,6 @@ public struct ContentView: View {
     public var body: some View {
         NavigationStack {
             ZStack {
-                // Nostaljik Parşömen Arka Plan
                 parchmentBackground
                 
                 VStack(spacing: 16) {
@@ -62,9 +63,15 @@ public struct ContentView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    notebookButton
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     aiStatusToggle
                 }
+            }
+            .sheet(isPresented: $showNotebook) {
+                NiyetDefteriView()
             }
         }
     }
@@ -102,7 +109,30 @@ public struct ContentView: View {
         .padding(.top, 4)
     }
     
-    // MARK: - AI Durum Rozeti / Butonu
+    // MARK: - Defter Butonu
+    private var notebookButton: some View {
+        Button {
+            let impact = UIImpactFeedbackGenerator(style: .light)
+            impact.impactOccurred()
+            showNotebook = true
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "book.closed.fill")
+                if !favManager.favorites.isEmpty {
+                    Text("\(favManager.favorites.count)")
+                        .font(.caption2)
+                        .fontWeight(.bold)
+                }
+            }
+            .foregroundColor(Color(red: 0.40, green: 0.25, blue: 0.15))
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
+            .background(Color.white.opacity(0.6))
+            .clipShape(Capsule())
+        }
+    }
+    
+    // MARK: - AI Durum Butonu
     private var aiStatusToggle: some View {
         Button {
             let impact = UIImpactFeedbackGenerator(style: .light)
@@ -169,7 +199,6 @@ public struct ContentView: View {
     private var initialRabbitBoxView: some View {
         VStack(spacing: 16) {
             ZStack {
-                // Yuvarlak Ahşap / Hasır Halka
                 Circle()
                     .stroke(Color(red: 0.75, green: 0.65, blue: 0.52), lineWidth: 4)
                     .frame(width: 170, height: 170)
@@ -179,7 +208,6 @@ public struct ContentView: View {
                     .frame(width: 155, height: 155)
                     .shadow(color: .black.opacity(0.08), radius: 8, y: 4)
                 
-                // Niyet Zarfı Arkada
                 RoundedRectangle(cornerRadius: 6)
                     .fill(Color(red: 0.88, green: 0.45, blue: 0.35))
                     .frame(width: 70, height: 50)
@@ -187,7 +215,6 @@ public struct ContentView: View {
                     .offset(x: 25, y: -20)
                     .shadow(radius: 2)
                 
-                // Tavşan Emojisi
                 Text("🐇")
                     .font(.system(size: 80))
                     .offset(y: 4)
@@ -205,7 +232,7 @@ public struct ContentView: View {
         }
     }
     
-    // MARK: - Tavşan Zarf Çekerken (Animasyonlu)
+    // MARK: - Tavşan Zarf Çekerken
     private var rabbitPickingView: some View {
         VStack(spacing: 20) {
             ZStack {
@@ -214,7 +241,6 @@ public struct ContentView: View {
                     .frame(width: 150, height: 150)
                     .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
                 
-                // Zarf çıkma efekti
                 RoundedRectangle(cornerRadius: 6)
                     .fill(Color(red: 0.90, green: 0.40, blue: 0.30))
                     .frame(width: 60, height: 42)
@@ -245,10 +271,10 @@ public struct ContentView: View {
         }
     }
     
-    // MARK: - Açılan Niyet Kartı (Vintage 3D Çevrilen Tasarım)
+    // MARK: - Açılan Niyet Kartı
     private func revealedFortuneCard(mani: Mani) -> some View {
         VStack(spacing: 0) {
-            // Kart Üst Başlık
+            // Kart Üst Başlık & Favori Kalbi
             HStack {
                 HStack(spacing: 4) {
                     Image(systemName: selectedCategory.icon)
@@ -264,19 +290,26 @@ public struct ContentView: View {
                 Spacer()
                 
                 if mani.source == "ai" {
-                    Label("Yapay Zeka Niyeti", systemImage: "sparkles")
+                    Label("Yapay Zeka", systemImage: "sparkles")
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundColor(.purple)
-                } else {
-                    Label("Geleneksel Mani", systemImage: "scroll.fill")
-                        .font(.system(size: 10, weight: .semibold))
-                        .foregroundColor(Color(red: 0.50, green: 0.35, blue: 0.25))
+                }
+                
+                // Favoriye Ekleme Kalbi
+                Button {
+                    let impact = UIImpactFeedbackGenerator(style: .medium)
+                    impact.impactOccurred()
+                    favManager.toggleFavorite(mani: mani)
+                } label: {
+                    Image(systemName: favManager.isFavorite(mani: mani) ? "heart.fill" : "heart")
+                        .font(.system(size: 18))
+                        .foregroundColor(favManager.isFavorite(mani: mani) ? .red : Color(red: 0.60, green: 0.48, blue: 0.38))
+                        .padding(4)
                 }
             }
             .padding(.horizontal, 16)
             .padding(.top, 16)
             
-            // Üst Süsleme Çizgisi
             HStack {
                 Rectangle().frame(height: 1).foregroundColor(Color(red: 0.80, green: 0.70, blue: 0.58))
                 Text("✦").font(.caption2).foregroundColor(Color(red: 0.70, green: 0.55, blue: 0.42))
@@ -287,7 +320,7 @@ public struct ContentView: View {
             
             Spacer()
             
-            // 4 Satırlık Mani Metni (Daktilo / Geleneksel Serif Tipografi)
+            // 4 Satırlık Mani Metni
             VStack(spacing: 10) {
                 ForEach(mani.lines, id: \.self) { line in
                     Text(line)
@@ -301,7 +334,6 @@ public struct ContentView: View {
             
             Spacer()
             
-            // Alt Süsleme Çizgisi
             HStack {
                 Rectangle().frame(height: 1).foregroundColor(Color(red: 0.80, green: 0.70, blue: 0.58))
                 Text("✦").font(.caption2).foregroundColor(Color(red: 0.70, green: 0.55, blue: 0.42))
@@ -310,9 +342,8 @@ public struct ContentView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 8)
             
-            // Kart Altlığı: Kırmızı Balmumu Mühür & Dinamik QR Kod
+            // Kart Altlığı: Mühür & QR Kod
             HStack(spacing: 12) {
-                // Nostaljik Kırmızı Mühür
                 ZStack {
                     Circle()
                         .fill(Color(red: 0.72, green: 0.20, blue: 0.16))
@@ -347,7 +378,6 @@ public struct ContentView: View {
                 
                 Spacer()
                 
-                // Dinamik CoreImage QR Kodu
                 if let qrImage = QRCodeGenerator.generate(from: appStoreUrl) {
                     Image(uiImage: qrImage)
                         .interpolation(.none)
@@ -369,7 +399,6 @@ public struct ContentView: View {
                 .shadow(color: Color(red: 0.35, green: 0.25, blue: 0.15).opacity(0.18), radius: 14, y: 8)
         )
         .overlay(
-            // İnce çift nostaljik çerçeve
             RoundedRectangle(cornerRadius: 18)
                 .strokeBorder(Color(red: 0.85, green: 0.76, blue: 0.65), lineWidth: 1.5)
                 .padding(3)
@@ -381,9 +410,9 @@ public struct ContentView: View {
         )
     }
     
-    // MARK: - Aksiyon Butonları
+    // MARK: - Aksiyon Butonları & Paylaşım
     private var actionControlsView: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 10) {
             Button {
                 pullNiyetWithAnimation()
             } label: {
@@ -409,33 +438,59 @@ public struct ContentView: View {
             .disabled(isLoading)
             
             if let mani = currentMani {
-                let shareText = """
-                📜 Tavşan Niyeti:
-                
-                \(mani.lines.joined(separator: "\n"))
-                
-                Sen de niyetini çek: \(appStoreUrl)
-                """
-                
-                ShareLink(item: shareText) {
-                    HStack(spacing: 6) {
-                        Image(systemName: "square.and.arrow.up")
-                        Text("Bu Niyeti Paylaş")
-                            .font(.system(.subheadline, design: .serif, weight: .semibold))
+                HStack(spacing: 16) {
+                    // Metin Paylaşımı
+                    let shareText = """
+                    📜 Tavşan Niyeti:
+                    
+                    \(mani.lines.joined(separator: "\n"))
+                    
+                    Sen de niyetini çek: \(appStoreUrl)
+                    """
+                    
+                    ShareLink(item: shareText) {
+                        Label("Metin Olarak Paylaş", systemImage: "text.bubble")
+                            .font(.system(.caption, design: .serif, weight: .semibold))
+                            .foregroundColor(Color(red: 0.45, green: 0.28, blue: 0.18))
                     }
-                    .foregroundColor(Color(red: 0.45, green: 0.28, blue: 0.18))
-                    .padding(.vertical, 6)
+                    
+                    Text("•").foregroundColor(.secondary)
+                    
+                    // Görsel Olarak Paylaş (ImageRenderer ile Vintage Kart İhracı)
+                    if let cardImage = renderCardImage(mani: mani) {
+                        ShareLink(
+                            item: Image(uiImage: cardImage),
+                            preview: SharePreview("Tavşan Niyeti Kartım", image: Image(uiImage: cardImage))
+                        ) {
+                            Label("Kart Resmi Olarak Paylaş", systemImage: "photo")
+                                .font(.system(.caption, design: .serif, weight: .semibold))
+                                .foregroundColor(Color(red: 0.45, green: 0.28, blue: 0.18))
+                        }
+                    }
                 }
+                .padding(.top, 4)
             }
         }
     }
     
+    // MARK: - ImageRenderer ile Kart Görseli Üretme (iOS 16+)
+    @MainActor
+    private func renderCardImage(mani: Mani) -> UIImage? {
+        let cardToRender = revealedFortuneCard(mani: mani)
+            .padding(16)
+            .background(Color(red: 0.98, green: 0.96, blue: 0.92))
+            .frame(width: 360, height: 420)
+        
+        let renderer = ImageRenderer(content: cardToRender)
+        renderer.scale = 2.0 // Yüksek çözünürlük
+        return renderer.uiImage
+    }
+    
     // MARK: - Animasyonlu Niyet Çekme Mantığı
     private func pullNiyetWithAnimation() {
-        // Dokunma anında haptik geri bildirim + tık sesi
         let impact = UIImpactFeedbackGenerator(style: .medium)
         impact.impactOccurred()
-        AudioServicesPlaySystemSound(1104) // Hafif nostaljik 'tock' kağıt sesi
+        AudioServicesPlaySystemSound(1104)
         
         withAnimation(.easeOut(duration: 0.25)) {
             cardOffset = 100
@@ -453,19 +508,19 @@ public struct ContentView: View {
                 self.currentMani = niyet
                 self.isLoading = false
                 
-                // Başarı titreşimi + zil efekti
+                // Geçmişe otomatik ekle
+                self.favManager.addToHistory(mani: niyet)
+                
                 let successHaptic = UINotificationFeedbackGenerator()
                 successHaptic.notificationOccurred(.success)
-                AudioServicesPlaySystemSound(1057) // 'Tink' müjde efekti
+                AudioServicesPlaySystemSound(1057)
                 
-                // Kartın 3D açılma animasyonu
                 withAnimation(.spring(response: 0.65, dampingFraction: 0.72)) {
                     cardOffset = 0
                     cardOpacity = 1.0
                     isFlipped = true
                 }
                 
-                // Balmumu mührün basılma animasyonu
                 withAnimation(.spring(response: 0.4, dampingFraction: 0.5).delay(0.25)) {
                     sealScale = 1.0
                 }
