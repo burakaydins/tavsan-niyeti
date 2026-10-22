@@ -1,4 +1,5 @@
 import SwiftUI
+import AudioToolbox
 
 public struct ContentView: View {
     @StateObject private var service = NiyetService.shared
@@ -7,248 +8,403 @@ public struct ContentView: View {
     @State private var currentMani: Mani? = nil
     @State private var isLoading: Bool = false
     @State private var preferAI: Bool = true
-    @State private var cardScale: CGFloat = 0.8
+    
+    // Animasyon durumları
+    @State private var isFlipped: Bool = false
+    @State private var cardOffset: CGFloat = 100
     @State private var cardOpacity: Double = 0.0
+    @State private var rabbitBounce: CGFloat = 0.0
+    @State private var sealScale: CGFloat = 0.0
     
-    private let appStoreUrl = "https://apps.apple.com/app/id000000000" // Yayınlandığında gerçek App Store ID gelecek
-    
+    private let appStoreUrl = "https://apps.apple.com/app/tavsan-niyeti"
+
     public init() {}
 
     public var body: some View {
         NavigationStack {
             ZStack {
-                // Arka Plan: Sıcak pastel nostaljik gradyan
-                LinearGradient(
-                    colors: [Color(red: 0.98, green: 0.96, blue: 0.93), Color(red: 0.93, green: 0.90, blue: 0.85)],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-                .ignoresSafeArea()
+                // Nostaljik Parşömen Arka Plan
+                parchmentBackground
                 
-                VStack(spacing: 20) {
+                VStack(spacing: 16) {
                     headerView
                     
                     categoryPickerView
                     
                     Spacer()
                     
-                    if isLoading {
-                        rabbitThinkingView
-                    } else if let mani = currentMani {
-                        niyetCardView(mani: mani)
-                            .scaleEffect(cardScale)
-                            .opacity(cardOpacity)
-                            .onAppear {
-                                withAnimation(.spring(response: 0.5, dampingFraction: 0.7)) {
-                                    cardScale = 1.0
-                                    cardOpacity = 1.0
-                                }
-                            }
-                    } else {
-                        idleRabbitBoxView
+                    // Ana Etkileşim Alanı
+                    ZStack {
+                        if isLoading {
+                            rabbitPickingView
+                                .transition(.scale.combined(with: .opacity))
+                        } else if let mani = currentMani {
+                            revealedFortuneCard(mani: mani)
+                                .offset(y: cardOffset)
+                                .opacity(cardOpacity)
+                                .rotation3DEffect(
+                                    .degrees(isFlipped ? 0 : 90),
+                                    axis: (x: 0.0, y: 1.0, z: 0.0)
+                                )
+                        } else {
+                            initialRabbitBoxView
+                                .transition(.opacity)
+                        }
                     }
+                    .frame(height: 380)
                     
                     Spacer()
                     
-                    actionButtonsView
+                    actionControlsView
                 }
                 .padding(.horizontal, 20)
-                .padding(.bottom, 24)
+                .padding(.bottom, 20)
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Toggle(isOn: $preferAI) {
-                        Image(systemName: preferAI ? "sparkles" : "bolt.slash")
-                    }
-                    .toggleStyle(.button)
-                    .tint(.purple)
-                    .help(preferAI ? "Gemini AI Etkin" : "Yalnızca Yerel Havuz")
+                    aiStatusToggle
                 }
             }
         }
     }
     
-    // MARK: - Header
+    // MARK: - Arka Plan
+    private var parchmentBackground: some View {
+        LinearGradient(
+            colors: [
+                Color(red: 0.98, green: 0.96, blue: 0.92),
+                Color(red: 0.94, green: 0.90, blue: 0.83),
+                Color(red: 0.91, green: 0.87, blue: 0.79)
+            ],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+        .ignoresSafeArea()
+    }
+    
+    // MARK: - Başlık
     private var headerView: some View {
         VStack(spacing: 4) {
-            Text("🐰 TAVŞAN NİYETİ 📜")
-                .font(.system(.title2, design: .serif, weight: .bold))
-                .foregroundColor(Color(red: 0.35, green: 0.25, blue: 0.20))
+            HStack(spacing: 6) {
+                Text("📜")
+                Text("TAVŞAN NİYETİ")
+                    .font(.system(.title2, design: .serif, weight: .bold))
+                    .tracking(2)
+                    .foregroundColor(Color(red: 0.35, green: 0.22, blue: 0.15))
+                Text("🐇")
+            }
             
-            Text("Kısmetini seç, tavşan niyetini çeksin")
-                .font(.subheadline)
-                .foregroundColor(.secondary)
+            Text("Kısmetini seç, tavşan zarfını çeksin")
+                .font(.system(.subheadline, design: .serif))
+                .foregroundColor(Color(red: 0.50, green: 0.40, blue: 0.32))
+        }
+        .padding(.top, 4)
+    }
+    
+    // MARK: - AI Durum Rozeti / Butonu
+    private var aiStatusToggle: some View {
+        Button {
+            let impact = UIImpactFeedbackGenerator(style: .light)
+            impact.impactOccurred()
+            preferAI.toggle()
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: preferAI ? "sparkles" : "leaf.fill")
+                    .font(.caption2)
+                Text(preferAI ? "Gemini AI" : "Geleneksel")
+                    .font(.caption2)
+                    .fontWeight(.bold)
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 5)
+            .background(preferAI ? Color.purple.opacity(0.15) : Color.brown.opacity(0.15))
+            .foregroundColor(preferAI ? .purple : Color(red: 0.40, green: 0.25, blue: 0.15))
+            .clipShape(Capsule())
+            .overlay(
+                Capsule()
+                    .strokeBorder(preferAI ? Color.purple.opacity(0.3) : Color.brown.opacity(0.3), lineWidth: 1)
+            )
         }
     }
     
     // MARK: - Kategori Seçici
     private var categoryPickerView: some View {
-        HStack(spacing: 8) {
-            ForEach(NiyetCategory.allCases) { cat in
-                Button {
-                    let impact = UIImpactFeedbackGenerator(style: .light)
-                    impact.impactOccurred()
-                    selectedCategory = cat
-                } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: cat.icon)
-                            .font(.caption)
-                        Text(cat.title)
-                            .font(.caption)
-                            .fontWeight(.medium)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(NiyetCategory.allCases) { cat in
+                    let isSelected = selectedCategory == cat
+                    Button {
+                        let impact = UIImpactFeedbackGenerator(style: .light)
+                        impact.impactOccurred()
+                        withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                            selectedCategory = cat
+                        }
+                    } label: {
+                        HStack(spacing: 5) {
+                            Image(systemName: cat.icon)
+                                .font(.caption)
+                            Text(cat.title)
+                                .font(.caption)
+                                .fontWeight(isSelected ? .bold : .medium)
+                        }
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(
+                            isSelected
+                            ? Color(red: 0.45, green: 0.28, blue: 0.18)
+                            : Color.white.opacity(0.7)
+                        )
+                        .foregroundColor(isSelected ? .white : Color(red: 0.35, green: 0.25, blue: 0.18))
+                        .clipShape(Capsule())
+                        .shadow(color: .black.opacity(isSelected ? 0.15 : 0.04), radius: 3, y: 1)
                     }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 8)
-                    .background(
-                        selectedCategory == cat
-                        ? Color(red: 0.45, green: 0.30, blue: 0.22)
-                        : Color.white.opacity(0.8)
-                    )
-                    .foregroundColor(selectedCategory == cat ? .white : .primary)
-                    .clipShape(Capsule())
-                    .shadow(color: .black.opacity(0.05), radius: 3, y: 1)
                 }
             }
+            .padding(.horizontal, 4)
         }
     }
     
-    // MARK: - Boş / İlk Durum (Tavşan Kutusu)
-    private var idleRabbitBoxView: some View {
+    // MARK: - Başlangıç Tavşan Tezgâhı
+    private var initialRabbitBoxView: some View {
         VStack(spacing: 16) {
             ZStack {
+                // Yuvarlak Ahşap / Hasır Halka
                 Circle()
-                    .fill(Color.white.opacity(0.7))
-                    .frame(width: 140, height: 140)
-                    .shadow(color: .black.opacity(0.06), radius: 8, y: 4)
+                    .stroke(Color(red: 0.75, green: 0.65, blue: 0.52), lineWidth: 4)
+                    .frame(width: 170, height: 170)
                 
-                Text("🐇")
-                    .font(.system(size: 72))
-            }
-            
-            Text("Tavşan kutusunda bekliyor.\nBir kategori seç ve kısmetine dokun!")
-                .font(.system(.callout, design: .serif))
-                .multilineTextAlignment(.center)
-                .foregroundColor(Color(red: 0.40, green: 0.30, blue: 0.25))
-                .padding(.horizontal)
-        }
-    }
-    
-    // MARK: - Niyet Çekilirken (Tavşan Düşünüyor)
-    private var rabbitThinkingView: some View {
-        VStack(spacing: 18) {
-            ZStack {
                 Circle()
                     .fill(Color.white.opacity(0.85))
-                    .frame(width: 130, height: 130)
+                    .frame(width: 155, height: 155)
+                    .shadow(color: .black.opacity(0.08), radius: 8, y: 4)
                 
-                Text("🥕")
-                    .font(.system(size: 56))
-                    .offset(y: -10)
+                // Niyet Zarfı Arkada
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(Color(red: 0.88, green: 0.45, blue: 0.35))
+                    .frame(width: 70, height: 50)
+                    .rotationEffect(.degrees(12))
+                    .offset(x: 25, y: -20)
+                    .shadow(radius: 2)
+                
+                // Tavşan Emojisi
+                Text("🐇")
+                    .font(.system(size: 80))
+                    .offset(y: 4)
             }
             
-            ProgressView()
-                .tint(Color(red: 0.45, green: 0.30, blue: 0.22))
-            
-            Text("Tavşan en güzel niyet zarfını seçiyor...")
-                .font(.system(.subheadline, design: .serif))
-                .foregroundColor(Color(red: 0.45, green: 0.30, blue: 0.22))
+            VStack(spacing: 4) {
+                Text("Tavşan kutuda kısmetini bekliyor")
+                    .font(.system(.headline, design: .serif))
+                    .foregroundColor(Color(red: 0.35, green: 0.22, blue: 0.15))
+                
+                Text("Bir kategori seç ve aşağıdaki butona dokun")
+                    .font(.system(.caption, design: .serif))
+                    .foregroundColor(.secondary)
+            }
         }
     }
     
-    // MARK: - Niyet Kartı (Vintage Kağıt Tasarımı)
-    private func niyetCardView(mani: Mani) -> some View {
-        VStack(spacing: 16) {
-            // Üst Başlık & Rozet
+    // MARK: - Tavşan Zarf Çekerken (Animasyonlu)
+    private var rabbitPickingView: some View {
+        VStack(spacing: 20) {
+            ZStack {
+                Circle()
+                    .fill(Color.white.opacity(0.9))
+                    .frame(width: 150, height: 150)
+                    .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
+                
+                // Zarf çıkma efekti
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(Color(red: 0.90, green: 0.40, blue: 0.30))
+                    .frame(width: 60, height: 42)
+                    .offset(y: -40 + rabbitBounce)
+                    .rotationEffect(.degrees(rabbitBounce * 3))
+                
+                Text("🐰")
+                    .font(.system(size: 72))
+                    .offset(y: rabbitBounce)
+            }
+            .onAppear {
+                withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) {
+                    rabbitBounce = -12
+                }
+            }
+            .onDisappear {
+                rabbitBounce = 0
+            }
+            
+            VStack(spacing: 6) {
+                ProgressView()
+                    .tint(Color(red: 0.45, green: 0.28, blue: 0.18))
+                
+                Text("Tavşan en güzel niyet zarfını seçiyor...")
+                    .font(.system(.subheadline, design: .serif, weight: .medium))
+                    .foregroundColor(Color(red: 0.40, green: 0.25, blue: 0.18))
+            }
+        }
+    }
+    
+    // MARK: - Açılan Niyet Kartı (Vintage 3D Çevrilen Tasarım)
+    private func revealedFortuneCard(mani: Mani) -> some View {
+        VStack(spacing: 0) {
+            // Kart Üst Başlık
             HStack {
-                Label(selectedCategory.title, systemImage: selectedCategory.icon)
-                    .font(.caption2)
-                    .fontWeight(.bold)
-                    .textCase(.uppercase)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 4)
-                    .background(Color(red: 0.90, green: 0.85, blue: 0.78))
-                    .clipShape(Capsule())
+                HStack(spacing: 4) {
+                    Image(systemName: selectedCategory.icon)
+                    Text(selectedCategory.title)
+                }
+                .font(.system(size: 11, weight: .bold, design: .serif))
+                .foregroundColor(Color(red: 0.45, green: 0.28, blue: 0.18))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 4)
+                .background(Color(red: 0.94, green: 0.89, blue: 0.80))
+                .clipShape(Capsule())
                 
                 Spacer()
                 
                 if mani.source == "ai" {
-                    Label("Özel Niyet", systemImage: "sparkles")
-                        .font(.caption2)
+                    Label("Yapay Zeka Niyeti", systemImage: "sparkles")
+                        .font(.system(size: 10, weight: .semibold))
                         .foregroundColor(.purple)
+                } else {
+                    Label("Geleneksel Mani", systemImage: "scroll.fill")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundColor(Color(red: 0.50, green: 0.35, blue: 0.25))
                 }
             }
+            .padding(.horizontal, 16)
+            .padding(.top, 16)
             
-            Divider()
-                .background(Color(red: 0.80, green: 0.72, blue: 0.62))
+            // Üst Süsleme Çizgisi
+            HStack {
+                Rectangle().frame(height: 1).foregroundColor(Color(red: 0.80, green: 0.70, blue: 0.58))
+                Text("✦").font(.caption2).foregroundColor(Color(red: 0.70, green: 0.55, blue: 0.42))
+                Rectangle().frame(height: 1).foregroundColor(Color(red: 0.80, green: 0.70, blue: 0.58))
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
             
-            // 4 Satırlı Mani
-            VStack(spacing: 8) {
+            Spacer()
+            
+            // 4 Satırlık Mani Metni (Daktilo / Geleneksel Serif Tipografi)
+            VStack(spacing: 10) {
                 ForEach(mani.lines, id: \.self) { line in
                     Text(line)
-                        .font(.system(.title3, design: .serif, weight: .medium))
-                        .foregroundColor(Color(red: 0.22, green: 0.18, blue: 0.15))
+                        .font(.system(size: 19, weight: .medium, design: .serif))
+                        .foregroundColor(Color(red: 0.20, green: 0.15, blue: 0.12))
                         .multilineTextAlignment(.center)
+                        .lineSpacing(4)
                 }
             }
-            .padding(.vertical, 12)
+            .padding(.horizontal, 16)
             
-            Divider()
-                .background(Color(red: 0.80, green: 0.72, blue: 0.62))
+            Spacer()
             
-            // Kart Alt Bilgisi: App Store QR Kodu
+            // Alt Süsleme Çizgisi
+            HStack {
+                Rectangle().frame(height: 1).foregroundColor(Color(red: 0.80, green: 0.70, blue: 0.58))
+                Text("✦").font(.caption2).foregroundColor(Color(red: 0.70, green: 0.55, blue: 0.42))
+                Rectangle().frame(height: 1).foregroundColor(Color(red: 0.80, green: 0.70, blue: 0.58))
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
+            
+            // Kart Altlığı: Kırmızı Balmumu Mühür & Dinamik QR Kod
             HStack(spacing: 12) {
-                if let qrImage = QRCodeGenerator.generate(from: appStoreUrl) {
-                    Image(uiImage: qrImage)
-                        .interpolation(.none)
-                        .resizable()
+                // Nostaljik Kırmızı Mühür
+                ZStack {
+                    Circle()
+                        .fill(Color(red: 0.72, green: 0.20, blue: 0.16))
                         .frame(width: 44, height: 44)
-                        .background(Color.white)
-                        .cornerRadius(6)
-                        .shadow(radius: 1)
+                        .shadow(color: .black.opacity(0.2), radius: 2, y: 1)
+                    
+                    Circle()
+                        .strokeBorder(Color.white.opacity(0.4), lineWidth: 1)
+                        .frame(width: 38, height: 38)
+                    
+                    VStack(spacing: 0) {
+                        Text("TAVŞAN")
+                            .font(.system(size: 6, weight: .bold))
+                            .foregroundColor(.white)
+                        Text("🐰")
+                            .font(.system(size: 14))
+                        Text("NİYETİ")
+                            .font(.system(size: 6, weight: .bold))
+                            .foregroundColor(.white)
+                    }
                 }
+                .scaleEffect(sealScale)
                 
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Tavşan Niyeti")
-                        .font(.caption)
-                        .fontWeight(.bold)
-                    Text("Sen de niyetini çek • App Store")
-                        .font(.caption2)
+                    Text("TAVŞAN NİYETİ")
+                        .font(.system(size: 11, weight: .bold, design: .serif))
+                        .foregroundColor(Color(red: 0.30, green: 0.20, blue: 0.15))
+                    Text("Kısmetine inat etme, sabret!")
+                        .font(.system(size: 9, design: .serif))
                         .foregroundColor(.secondary)
                 }
                 
                 Spacer()
+                
+                // Dinamik CoreImage QR Kodu
+                if let qrImage = QRCodeGenerator.generate(from: appStoreUrl) {
+                    Image(uiImage: qrImage)
+                        .interpolation(.none)
+                        .resizable()
+                        .frame(width: 40, height: 40)
+                        .background(Color.white)
+                        .cornerRadius(4)
+                        .shadow(color: .black.opacity(0.08), radius: 2)
+                }
             }
+            .padding(.horizontal, 16)
+            .padding(.bottom, 14)
         }
-        .padding(20)
+        .frame(maxWidth: .infinity)
+        .frame(height: 360)
         .background(
-            RoundedRectangle(cornerRadius: 16)
+            RoundedRectangle(cornerRadius: 18)
                 .fill(Color(red: 0.99, green: 0.98, blue: 0.94))
-                .shadow(color: .black.opacity(0.12), radius: 10, y: 5)
+                .shadow(color: Color(red: 0.35, green: 0.25, blue: 0.15).opacity(0.18), radius: 14, y: 8)
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 16)
-                .strokeBorder(Color(red: 0.85, green: 0.78, blue: 0.68), lineWidth: 1.5)
+            // İnce çift nostaljik çerçeve
+            RoundedRectangle(cornerRadius: 18)
+                .strokeBorder(Color(red: 0.85, green: 0.76, blue: 0.65), lineWidth: 1.5)
+                .padding(3)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 15)
+                        .strokeBorder(Color(red: 0.85, green: 0.76, blue: 0.65).opacity(0.4), lineWidth: 1)
+                        .padding(6)
+                )
         )
     }
     
     // MARK: - Aksiyon Butonları
-    private var actionButtonsView: some View {
+    private var actionControlsView: some View {
         VStack(spacing: 12) {
             Button {
-                pullNiyet()
+                pullNiyetWithAnimation()
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "hand.tap.fill")
-                    Text(currentMani == nil ? "Niyet Çek" : "Başka Bir Niyet Çek")
+                    Text(currentMani == nil ? "Niyet Çek" : "Yeni Niyet Çek")
+                        .font(.headline)
                         .fontWeight(.bold)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 14)
-                .background(Color(red: 0.45, green: 0.30, blue: 0.22))
+                .background(
+                    LinearGradient(
+                        colors: [Color(red: 0.48, green: 0.30, blue: 0.20), Color(red: 0.38, green: 0.22, blue: 0.14)],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                )
                 .foregroundColor(.white)
-                .clipShape(RoundedRectangle(cornerRadius: 12))
-                .shadow(color: Color(red: 0.45, green: 0.30, blue: 0.22).opacity(0.3), radius: 6, y: 3)
+                .clipShape(RoundedRectangle(cornerRadius: 14))
+                .shadow(color: Color(red: 0.40, green: 0.25, blue: 0.15).opacity(0.35), radius: 6, y: 3)
             }
             .disabled(isLoading)
             
@@ -264,33 +420,55 @@ public struct ContentView: View {
                 ShareLink(item: shareText) {
                     HStack(spacing: 6) {
                         Image(systemName: "square.and.arrow.up")
-                        Text("Niyeti Paylaş")
+                        Text("Bu Niyeti Paylaş")
+                            .font(.system(.subheadline, design: .serif, weight: .semibold))
                     }
-                    .font(.subheadline)
-                    .foregroundColor(Color(red: 0.45, green: 0.30, blue: 0.22))
+                    .foregroundColor(Color(red: 0.45, green: 0.28, blue: 0.18))
                     .padding(.vertical, 6)
                 }
             }
         }
     }
     
-    // MARK: - Niyet Çekme Mantığı
-    private func pullNiyet() {
+    // MARK: - Animasyonlu Niyet Çekme Mantığı
+    private func pullNiyetWithAnimation() {
+        // Dokunma anında haptik geri bildirim + tık sesi
         let impact = UIImpactFeedbackGenerator(style: .medium)
         impact.impactOccurred()
+        AudioServicesPlaySystemSound(1104) // Hafif nostaljik 'tock' kağıt sesi
         
-        cardScale = 0.8
-        cardOpacity = 0.0
+        withAnimation(.easeOut(duration: 0.25)) {
+            cardOffset = 100
+            cardOpacity = 0.0
+            isFlipped = false
+            sealScale = 0.0
+        }
+        
         isLoading = true
         
         Task {
             let niyet = await service.fetchNiyet(category: selectedCategory, preferAI: preferAI)
+            
             await MainActor.run {
                 self.currentMani = niyet
                 self.isLoading = false
                 
-                let successFeedback = UINotificationFeedbackGenerator()
-                successFeedback.notificationOccurred(.success)
+                // Başarı titreşimi + zil efekti
+                let successHaptic = UINotificationFeedbackGenerator()
+                successHaptic.notificationOccurred(.success)
+                AudioServicesPlaySystemSound(1057) // 'Tink' müjde efekti
+                
+                // Kartın 3D açılma animasyonu
+                withAnimation(.spring(response: 0.65, dampingFraction: 0.72)) {
+                    cardOffset = 0
+                    cardOpacity = 1.0
+                    isFlipped = true
+                }
+                
+                // Balmumu mührün basılma animasyonu
+                withAnimation(.spring(response: 0.4, dampingFraction: 0.5).delay(0.25)) {
+                    sealScale = 1.0
+                }
             }
         }
     }
