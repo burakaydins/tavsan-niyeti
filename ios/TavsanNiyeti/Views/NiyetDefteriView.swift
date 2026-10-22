@@ -2,9 +2,10 @@ import SwiftUI
 
 public struct NiyetDefteriView: View {
     @ObservedObject private var manager = FavoritesManager.shared
+    @ObservedObject private var quotaManager = QuotaManager.shared
     @Environment(\.dismiss) private var dismiss
     
-    @State private var selectedTab: Int = 0 // 0: Favoriler, 1: Geçmiş
+    @State private var selectedTab: Int = 0 // 0: Favoriler, 1: Geçmiş, 2: Gizlilik & KVKK
     
     public init() {}
     
@@ -15,10 +16,11 @@ public struct NiyetDefteriView: View {
                     .ignoresSafeArea()
                 
                 VStack(spacing: 16) {
-                    // Segment Seçici
+                    // Segment Seçici (3 Sekmeli)
                     Picker("Sayfa", selection: $selectedTab) {
-                        Text("Favorilerim (\(manager.favorites.count))").tag(0)
+                        Text("Favoriler (\(manager.favorites.count))").tag(0)
                         Text("Geçmiş (\(manager.history.count))").tag(1)
+                        Text("Gizlilik & KVKK").tag(2)
                     }
                     .pickerStyle(.segmented)
                     .padding(.horizontal)
@@ -26,8 +28,10 @@ public struct NiyetDefteriView: View {
                     
                     if selectedTab == 0 {
                         favoritesList
-                    } else {
+                    } else if selectedTab == 1 {
                         historyList
+                    } else {
+                        privacyAndKvkkView
                     }
                 }
             }
@@ -103,6 +107,60 @@ public struct NiyetDefteriView: View {
                     .listStyle(.plain)
                 }
             }
+        }
+    }
+    
+    // MARK: - Gizlilik ve KVKK Metni (SRS v2 Madde 6)
+    private var privacyAndKvkkView: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                // Günlük Kota Bilgi Kartı (SRS v2 Madde 5)
+                VStack(alignment: .leading, spacing: 8) {
+                    HStack {
+                        Label("Günlük Kısmet Kotası", systemImage: "chart.bar.fill")
+                            .font(.headline)
+                            .foregroundColor(Color(red: 0.45, green: 0.28, blue: 0.18))
+                        Spacer()
+                        Text("\(quotaManager.remainingAIQuota) / \(quotaManager.dailyMaxAIQuota) Hak Kaldı")
+                            .font(.subheadline)
+                            .fontWeight(.bold)
+                            .foregroundColor(.purple)
+                    }
+                    
+                    Text("Yapay zeka ile günde 3 adet özel niyet çekebilirsin. Hakların her gece yarısı yenilenir. 500'lük geleneksel mani havuzundan ise dilediğin kadar sınırsız niyet çekebilirsin.")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
+                }
+                .padding(14)
+                .background(Color.white)
+                .cornerRadius(12)
+                .shadow(color: .black.opacity(0.04), radius: 3)
+                
+                // KVKK & Gizlilik Açıklaması
+                VStack(alignment: .leading, spacing: 10) {
+                    Label("KVKK ve Gizlilik Bildirimi", systemImage: "shield.checkerboard")
+                        .font(.headline)
+                        .foregroundColor(Color(red: 0.35, green: 0.22, blue: 0.15))
+                    
+                    Text("""
+                    • **Kişisel Veri Gönderilmez:** Uygulama kullanıcı adı, e-posta, konum veya kimlik bilgisi toplamaz. Yapay zekaya (Google Gemini) hiçbir kişisel veri iletilmez.
+                    
+                    • **Yerel Saklama:** Favorilediğiniz maniler ve geçmiş niyetleriniz yalnızca cihazınızda yerel olarak saklanır; hiçbir sunucuya aktarılmaz.
+                    
+                    • **Çevrimdışı Çalışma:** Uygulama tamamen internetsiz çalışabilen 500 adetlik gömülü bir halk edebiyatı arşivine sahiptir.
+                    
+                    • **Ücretsiz Kültürel Proje:** Bu uygulama geleneksel sokak niyetçiliği kültürünü yaşatmak amacıyla tasarlanmış, kar amacı gütmeyen kültürel bir deneyimdir.
+                    """)
+                    .font(.footnote)
+                    .lineSpacing(4)
+                    .foregroundColor(Color(red: 0.30, green: 0.25, blue: 0.20))
+                }
+                .padding(16)
+                .background(Color.white)
+                .cornerRadius(12)
+                .shadow(color: .black.opacity(0.04), radius: 3)
+            }
+            .padding()
         }
     }
     

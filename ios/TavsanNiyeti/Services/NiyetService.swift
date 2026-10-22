@@ -6,7 +6,7 @@ public final class NiyetService: ObservableObject {
     
     private let modelName: String = "gemini-3.5-flash-lite"
     
-    /// Secrets.plist dosyasından güvenli olarak okunan API anahtarı
+    /// Secrets.plist dosyasından okunan API anahtarı
     public var apiKey: String? = nil
     
     private var localManiler: [Mani] = []
@@ -57,14 +57,27 @@ public final class NiyetService: ObservableObject {
         }
     }
     
-    /// Niyet çeker: API anahtarı varsa ve kullanıcı tercih etmişse Gemini AI'ı çağırır.
-    /// Anahtar yoksa, internet yoksa veya 7 sn zaman aşımında anında yerel 500'lük havuzdan döner.
+    /// Niyet çeker:
+    /// SRS v2 Kuralı: Tercih AI ise ve günlük kota varsa Gemini'yi çağırır.
+    /// Hata durumunda 1 YENİDEN DENEME (Retry) yapar.
+    /// Hala başarısızsa veya kota bitmişse anında 500'lük yerel havuzdan niyet çeker.
     public func fetchNiyet(category: NiyetCategory, preferAI: Bool = true) async -> Mani {
-        if preferAI, let key = apiKey, !key.isEmpty {
+        if preferAI, let key = apiKey, !key.isEmpty, QuotaManager.shared.hasRemainingQuota {
+            // 1. Deneme
             if let aiMani = await fetchFromGeminiDirect(category: category, key: key) {
+                QuotaManager.shared.consumeAIQuota()
                 return aiMani
             }
+            
+            // SRS v2 Madde 4 Kuralı: 1 YENİDEN DENEME (Retry)
+            print("⚠️ 1. AI denemesi başarısız veya format uymadı. 1 kez yeniden deneniyor...")
+            if let retryMani = await fetchFromGeminiDirect(category: category, key: key) {
+                QuotaManager.shared.consumeAIQuota()
+                return retryMani
+            }
         }
+        
+        // Kotası bittiyse veya 2 deneme de başarısız olduysa kesintisiz yerel havuz
         return getRandomLocalMani(category: category)
     }
     
@@ -97,6 +110,7 @@ public final class NiyetService: ObservableObject {
         
         let theme = categoryPrompts[category.rawValue] ?? categoryPrompts["genel"]!
         
+        // SRS v2 Madde 6: İsim / kişisel veri kesinlikle gönderilmez
         let systemPrompt = """
         Sen geleneksel bir Osmanlı / Türk sokak tavşan niyetçisisin.
         Görevin, niyet çeken kişiye moral veren, geleneksel halk manisi tarzında TAM 4 SATIRLIK (dörtlük) Türkçe bir mani yazmaktır.
@@ -126,7 +140,7 @@ public final class NiyetService: ObservableObject {
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.timeoutInterval = 7.0 // 7 saniyelik güvenlik sınırı
+        request.timeoutInterval = 7.0 // SRS v2 Madde 3: 6-8 saniye kuralı
         
         do {
             request.httpBody = try JSONSerialization.data(withJSONObject: requestBody)
@@ -154,14 +168,14 @@ public final class NiyetService: ObservableObject {
             
             let lines = rawLines.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             
-            // SRS v2 Doğrulama Kuralı: Tam 4 satır ve dolu olmalı
+            // SRS v2 Madde 4: Tam 4 satır ve dolu olma kontrolü
             guard lines.count == 4, lines.allSatisfy({ !$0.isEmpty }) else {
                 return nil
             }
             
             return Mani(category: category.rawValue, lines: lines, source: "ai")
         } catch {
-            print("Gemini bağlantı hatası, yerel havuza geçiliyor: \(error.localizedDescription)")
+            print("Gemini bağlantı hatası: \(error.localizedDescription)")
             return nil
         }
     }

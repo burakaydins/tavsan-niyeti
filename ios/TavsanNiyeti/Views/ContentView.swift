@@ -142,9 +142,16 @@ public struct ContentView: View {
             HStack(spacing: 4) {
                 Image(systemName: preferAI ? "sparkles" : "leaf.fill")
                     .font(.caption2)
-                Text(preferAI ? "Gemini AI" : "Geleneksel")
-                    .font(.caption2)
-                    .fontWeight(.bold)
+                if preferAI {
+                    let quota = QuotaManager.shared.remainingAIQuota
+                    Text(quota > 0 ? "AI (\(quota)/3)" : "AI Doldu")
+                        .font(.caption2)
+                        .fontWeight(.bold)
+                } else {
+                    Text("Geleneksel")
+                        .font(.caption2)
+                        .fontWeight(.bold)
+                }
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 5)

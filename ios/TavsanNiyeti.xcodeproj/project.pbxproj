@@ -17,6 +17,7 @@
 		AA010008 /* Secrets.example.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB010008 /* Secrets.example.plist */; };
 		AA010009 /* FavoritesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010009 /* FavoritesManager.swift */; };
 		AA010010 /* NiyetDefteriView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010010 /* NiyetDefteriView.swift */; };
+		AA010011 /* QuotaManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010011 /* QuotaManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -31,6 +32,7 @@
 		BB010008 /* Secrets.example.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.example.plist; sourceTree = "<group>"; };
 		BB010009 /* FavoritesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesManager.swift; sourceTree = "<group>"; };
 		BB010010 /* NiyetDefteriView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NiyetDefteriView.swift; sourceTree = "<group>"; };
+		BB010011 /* QuotaManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -78,6 +80,7 @@
 				BB010003 /* NiyetService.swift */,
 				BB010004 /* QRCodeGenerator.swift */,
 				BB010009 /* FavoritesManager.swift */,
+				BB010011 /* QuotaManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -187,6 +190,7 @@
 				AA010005 /* ContentView.swift in Sources */,
 				AA010009 /* FavoritesManager.swift in Sources */,
 				AA010010 /* NiyetDefteriView.swift in Sources */,
+				AA010011 /* QuotaManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
