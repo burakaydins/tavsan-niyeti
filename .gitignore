@@ -1,0 +1,26 @@
+# ================================
+# Hassas Anahtarlar (Kesinlikle Git'e Yüklenmez)
+# ================================
+Secrets.plist
+**/Secrets.plist
+*.env
+*.env.local
+
+# ================================
+# Xcode & macOS Sistem Dosyaları
+# ================================
+.DS_Store
+*/.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+*~.nib
+
+# ================================
+# Python Geçici Dosyaları
+# ================================
+__pycache__/
+*.py[cod]
+generate_500_maniler.py

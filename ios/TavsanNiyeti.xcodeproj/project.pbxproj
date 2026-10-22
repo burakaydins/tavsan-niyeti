@@ -1,0 +1,304 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA010001 /* TavsanNiyetiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010001 /* TavsanNiyetiApp.swift */; };
+		AA010002 /* Niyet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010002 /* Niyet.swift */; };
+		AA010003 /* NiyetService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010003 /* NiyetService.swift */; };
+		AA010004 /* QRCodeGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010004 /* QRCodeGenerator.swift */; };
+		AA010005 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010005 /* ContentView.swift */; };
+		AA010006 /* maniler.json in Resources */ = {isa = PBXBuildFile; fileRef = BB010006 /* maniler.json */; };
+		AA010007 /* Secrets.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB010007 /* Secrets.plist */; };
+		AA010008 /* Secrets.example.plist in Resources */ = {isa = PBXBuildFile; fileRef = BB010008 /* Secrets.example.plist */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BB010000 /* TavsanNiyeti.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TavsanNiyeti.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB010001 /* TavsanNiyetiApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TavsanNiyetiApp.swift; sourceTree = "<group>"; };
+		BB010002 /* Niyet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Niyet.swift; sourceTree = "<group>"; };
+		BB010003 /* NiyetService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NiyetService.swift; sourceTree = "<group>"; };
+		BB010004 /* QRCodeGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCodeGenerator.swift; sourceTree = "<group>"; };
+		BB010005 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BB010006 /* maniler.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = maniler.json; sourceTree = "<group>"; };
+		BB010007 /* Secrets.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.plist; sourceTree = "<group>"; };
+		BB010008 /* Secrets.example.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Secrets.example.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CC010001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DD010001 = {
+			isa = PBXGroup;
+			children = (
+				DD010002 /* TavsanNiyeti */,
+				DD010007 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DD010002 /* TavsanNiyeti */ = {
+			isa = PBXGroup;
+			children = (
+				BB010001 /* TavsanNiyetiApp.swift */,
+				DD010003 /* Models */,
+				DD010004 /* Services */,
+				DD010005 /* Views */,
+				DD010006 /* Resources */,
+			);
+			path = TavsanNiyeti;
+			sourceTree = "<group>";
+		};
+		DD010003 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BB010002 /* Niyet.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		DD010004 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BB010003 /* NiyetService.swift */,
+				BB010004 /* QRCodeGenerator.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		DD010005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB010005 /* ContentView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DD010006 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				BB010006 /* maniler.json */,
+				BB010007 /* Secrets.plist */,
+				BB010008 /* Secrets.example.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		DD010007 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB010000 /* TavsanNiyeti.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EE010001 /* TavsanNiyeti */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF010001 /* Build configuration list for PBXNativeTarget "TavsanNiyeti" */;
+			buildPhases = (
+				CC010002 /* Sources */,
+				CC010001 /* Frameworks */,
+				CC010003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TavsanNiyeti;
+			productName = TavsanNiyeti;
+			productReference = BB010000 /* TavsanNiyeti.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		FF010000 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					EE010001 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = FF010002 /* Build configuration list for PBXProject "TavsanNiyeti" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = DD010001;
+			productRefGroup = DD010007 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EE010001 /* TavsanNiyeti */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CC010003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA010006 /* maniler.json in Resources */,
+				AA010007 /* Secrets.plist in Resources */,
+				AA010008 /* Secrets.example.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CC010002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA010001 /* TavsanNiyetiApp.swift in Sources */,
+				AA010002 /* Niyet.swift in Sources */,
+				AA010003 /* NiyetService.swift in Sources */,
+				AA010004 /* QRCodeGenerator.swift in Sources */,
+				AA010005 /* ContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		GG010001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		GG010002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		GG010003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Tavşan Niyeti";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.burak.tavsanniyeti;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		GG010004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Tavşan Niyeti";
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.burak.tavsanniyeti;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FF010001 /* Build configuration list for PBXNativeTarget "TavsanNiyeti" */;
+		FF010001 /* Build configuration list for PBXNativeTarget "TavsanNiyeti" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				GG010003 /* Debug */,
+				GG010004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF010002 /* Build configuration list for PBXProject "TavsanNiyeti" */;
+		FF010002 /* Build configuration list for PBXProject "TavsanNiyeti" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				GG010001 /* Debug */,
+				GG010002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = FF010000 /* Project object */;
+}
