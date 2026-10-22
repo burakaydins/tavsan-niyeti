@@ -18,6 +18,7 @@
 		AA010009 /* FavoritesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010009 /* FavoritesManager.swift */; };
 		AA010010 /* NiyetDefteriView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010010 /* NiyetDefteriView.swift */; };
 		AA010011 /* QuotaManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010011 /* QuotaManager.swift */; };
+		AA010012 /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010012 /* SplashScreenView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -33,6 +34,7 @@
 		BB010009 /* FavoritesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoritesManager.swift; sourceTree = "<group>"; };
 		BB010010 /* NiyetDefteriView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NiyetDefteriView.swift; sourceTree = "<group>"; };
 		BB010011 /* QuotaManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuotaManager.swift; sourceTree = "<group>"; };
+		BB010012 /* SplashScreenView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreenView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,6 +92,7 @@
 			children = (
 				BB010005 /* ContentView.swift */,
 				BB010010 /* NiyetDefteriView.swift */,
+				BB010012 /* SplashScreenView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -191,6 +194,7 @@
 				AA010009 /* FavoritesManager.swift in Sources */,
 				AA010010 /* NiyetDefteriView.swift in Sources */,
 				AA010011 /* QuotaManager.swift in Sources */,
+				AA010012 /* SplashScreenView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
