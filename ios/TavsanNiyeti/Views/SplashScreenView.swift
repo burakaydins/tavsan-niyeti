@@ -1,7 +1,7 @@
 import SwiftUI
 
 public struct SplashScreenView: View {
-    @State private var scale: CGFloat = 0.7
+    @State private var scale: CGFloat = 0.8
     @State private var opacity: Double = 0.0
     @State private var textOffset: CGFloat = 15
     @State private var glowOpacity: Double = 0.0
@@ -10,7 +10,7 @@ public struct SplashScreenView: View {
     
     public var body: some View {
         ZStack {
-            // Nostaljik Parşömen Arka Plan
+            // Parşömen Arka Plan
             LinearGradient(
                 colors: [
                     Color(red: 0.98, green: 0.96, blue: 0.92),
@@ -25,36 +25,25 @@ public struct SplashScreenView: View {
             VStack(spacing: 24) {
                 Spacer()
                 
-                // Merkez Logo ve Hareketli Halka
+                // Kullanıcının Sanatsal Tavşan İllüstrasyonu
                 ZStack {
                     // Dış Işıma
                     Circle()
                         .fill(Color(red: 0.85, green: 0.65, blue: 0.45).opacity(glowOpacity))
-                        .frame(width: 170, height: 170)
+                        .frame(width: 220, height: 220)
                         .blur(radius: 20)
                     
-                    // Ahşap Çerçeve
-                    Circle()
-                        .stroke(Color(red: 0.78, green: 0.68, blue: 0.55), lineWidth: 4)
-                        .frame(width: 150, height: 150)
-                    
-                    Circle()
-                        .fill(Color.white.opacity(0.92))
-                        .frame(width: 138, height: 138)
-                        .shadow(color: .black.opacity(0.12), radius: 10, y: 5)
-                    
-                    // Kırmızı Zarf
-                    RoundedRectangle(cornerRadius: 6)
-                        .fill(Color(red: 0.88, green: 0.38, blue: 0.30))
-                        .frame(width: 55, height: 38)
-                        .rotationEffect(.degrees(12))
-                        .offset(x: 22, y: -16)
-                        .shadow(radius: 2)
-                    
-                    // Tavşan
-                    Text("🐇")
-                        .font(.system(size: 72))
-                        .offset(y: 4)
+                    // Görsel
+                    Image("RabbitArtwork")
+                        .resizable()
+                        .aspectRatio(contentMode: .fit)
+                        .frame(width: 190, height: 190)
+                        .clipShape(Circle())
+                        .overlay(
+                            Circle()
+                                .stroke(Color(red: 0.78, green: 0.68, blue: 0.55), lineWidth: 3.5)
+                        )
+                        .shadow(color: .black.opacity(0.18), radius: 12, y: 6)
                 }
                 .scaleEffect(scale)
                 .opacity(opacity)
@@ -79,7 +68,6 @@ public struct SplashScreenView: View {
                 
                 Spacer()
                 
-                // Alt Telif & Yıl
                 Text("Geleneksel Sokak Falı • 1923")
                     .font(.system(size: 11, design: .serif))
                     .foregroundColor(Color(red: 0.60, green: 0.50, blue: 0.40))

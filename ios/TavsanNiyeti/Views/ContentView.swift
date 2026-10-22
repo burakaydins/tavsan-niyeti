@@ -206,25 +206,22 @@ public struct ContentView: View {
     private var initialRabbitBoxView: some View {
         VStack(spacing: 16) {
             ZStack {
+                // Dış Işıma
                 Circle()
-                    .stroke(Color(red: 0.75, green: 0.65, blue: 0.52), lineWidth: 4)
-                    .frame(width: 170, height: 170)
+                    .fill(Color(red: 0.85, green: 0.65, blue: 0.45).opacity(0.15))
+                    .frame(width: 195, height: 195)
                 
-                Circle()
-                    .fill(Color.white.opacity(0.85))
-                    .frame(width: 155, height: 155)
-                    .shadow(color: .black.opacity(0.08), radius: 8, y: 4)
-                
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(Color(red: 0.88, green: 0.45, blue: 0.35))
-                    .frame(width: 70, height: 50)
-                    .rotationEffect(.degrees(12))
-                    .offset(x: 25, y: -20)
-                    .shadow(radius: 2)
-                
-                Text("🐇")
-                    .font(.system(size: 80))
-                    .offset(y: 4)
+                // Sanatsal Tavşan İllüstrasyonu
+                Image("RabbitArtwork")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 175, height: 175)
+                    .clipShape(Circle())
+                    .overlay(
+                        Circle()
+                            .stroke(Color(red: 0.78, green: 0.68, blue: 0.55), lineWidth: 3.5)
+                    )
+                    .shadow(color: .black.opacity(0.14), radius: 10, y: 5)
             }
             
             VStack(spacing: 4) {
@@ -241,26 +238,28 @@ public struct ContentView: View {
     
     // MARK: - Tavşan Zarf Çekerken
     private var rabbitPickingView: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: 18) {
             ZStack {
                 Circle()
-                    .fill(Color.white.opacity(0.9))
-                    .frame(width: 150, height: 150)
-                    .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
+                    .fill(Color(red: 0.88, green: 0.70, blue: 0.50).opacity(0.25))
+                    .frame(width: 180, height: 180)
+                    .scaleEffect(1.0 + (rabbitBounce / -40))
                 
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(Color(red: 0.90, green: 0.40, blue: 0.30))
-                    .frame(width: 60, height: 42)
-                    .offset(y: -40 + rabbitBounce)
-                    .rotationEffect(.degrees(rabbitBounce * 3))
-                
-                Text("🐰")
-                    .font(.system(size: 72))
+                Image("RabbitArtwork")
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: 160, height: 160)
+                    .clipShape(Circle())
+                    .overlay(
+                        Circle()
+                            .stroke(Color(red: 0.88, green: 0.38, blue: 0.30), lineWidth: 3)
+                    )
+                    .shadow(color: .black.opacity(0.16), radius: 8, y: 4)
                     .offset(y: rabbitBounce)
             }
             .onAppear {
                 withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) {
-                    rabbitBounce = -12
+                    rabbitBounce = -10
                 }
             }
             .onDisappear {
