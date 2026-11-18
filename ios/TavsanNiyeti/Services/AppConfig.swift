@@ -5,7 +5,7 @@ public enum AppConfig {
     /// Uygulamanın App Store adresi (QR kod ve paylaşım metninde kullanılır).
     /// App Store Connect'te uygulama kaydı açılınca gerçek adresle değiştirilmelidir:
     /// https://apps.apple.com/app/id<APPLE_ID>
-    public static let appStoreURL = "https://apps.apple.com/app/tavsan-niyeti"
+    public static let appStoreURL = "https://apps.apple.com/app/id6836109874"
 
     /// Destek ve "Uygunsuz mu? Bildir" e-postalarının gideceği adres.
     /// YAYINDAN ÖNCE gerçek destek adresiyle değiştirilmeli (App Store Connect'teki destek adresiyle aynı olmalı).
