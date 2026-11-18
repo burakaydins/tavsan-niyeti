@@ -261,7 +261,7 @@ enum LegalTexts {
     **Kısaca:** Tavşan Niyeti kişisel veri toplamaz. Hesap açılmaz; ad, e-posta, konum ya da rehber istenmez.
 
     **Telefonda kalanlar**
-    Favorilerin, geçmişin (son 50 mani) ve günlük özel mani hakkın yalnızca bu telefonda saklanır. Uygulamayı silince bunlar da silinir.
+    Favorilerin, geçmişin (son 50 mani) ve günlük özel mani hakkın yalnızca bu telefonda saklanır. Uygulamayı silince bunlar da silinir. Satın aldığın ek haklar ayrıca, iCloud açıksa kendi iCloud hesabında tutulur; bu bilgi bize gelmez.
 
     **Özel mani istediğinde**
     "Özel" seçiliyken zarf çekersen sunucumuza yalnızca seçtiğin kategori (ör. "Aşk") gönderilir. Sunucu maniyi yazdırmak için bu kategoriyi yapay zekâ hizmetine (Google Gemini) iletir. Adın, cihaz bilgin ya da başka bir içerik gönderilmez.
@@ -289,7 +289,7 @@ enum LegalTexts {
     "Özel Kısmet" manileri yapay zekâ ile yazılır ve her zaman yerinde olmayabilir. Uygunsuz bulduğun bir maniyi kartın altındaki "Bildir" bağlantısıyla bize iletebilirsin; inceleyip gerekli önlemi alırız. Günlük özel mani hakkı ücretsizdir ve her gece yarısı yenilenir.
 
     **Özel mani paketleri**
-    Paketler tek seferlik satın almadır, abonelik değildir. Ek haklar günlük ücretsiz hakların bitince kullanılır ve süresi dolmaz. Haklar bu telefonda saklanır; uygulamayı silersen kullanılmamış haklar geri gelmez. İade talepleri Apple üzerinden yapılır (reportaproblem.apple.com).
+    Paketler tek seferlik satın almadır, abonelik değildir. Ek haklar günlük ücretsiz hakların bitince kullanılır ve süresi dolmaz. Haklar telefonunda ve iCloud açıksa kendi iCloud hesabında saklanır; uygulamayı silip yeniden kurduğunda ya da aynı Apple kimliğiyle başka bir iPhone'da açtığında geri gelir. iCloud kapalıyken uygulamayı silersen kullanılmamış haklar geri gelmez. İade talepleri Apple üzerinden yapılır (reportaproblem.apple.com).
 
     **Kullanım**
     Uygulamayı kişisel ve yasal amaçlarla kullanabilirsin. Çıkan manileri arkadaşlarınla paylaşabilirsin.

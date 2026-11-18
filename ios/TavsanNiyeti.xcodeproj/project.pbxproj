@@ -31,6 +31,12 @@
 		AA010016 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010016 /* AppConfig.swift */; };
 		AA010017 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BB010017 /* PrivacyInfo.xcprivacy */; };
 		AA010019 /* TavsanNiyetiUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010019 /* TavsanNiyetiUITests.swift */; };
+		AA010031 /* GununManisi.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010031 /* GununManisi.swift */; };
+		AA010032 /* GununManisi.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010031 /* GununManisi.swift */; };
+		AA010033 /* Niyet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010002 /* Niyet.swift */; };
+		AA010034 /* GununManisiWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB010032 /* GununManisiWidget.swift */; };
+		AA010035 /* maniler.json in Resources */ = {isa = PBXBuildFile; fileRef = BB010006 /* maniler.json */; };
+		AA010036 /* GununManisiWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BB010034 /* GununManisiWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -41,7 +47,28 @@
 			remoteGlobalIDString = EE010001;
 			remoteInfo = TavsanNiyeti;
 		};
+		HH010003 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = FF010000 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EE010003;
+			remoteInfo = GununManisiWidget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		CC010010 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				AA010036 /* GununManisiWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		BB010000 /* TavsanNiyeti.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TavsanNiyeti.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -73,6 +100,11 @@
 		BB010018 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		BB010019 /* TavsanNiyetiUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TavsanNiyetiUITests.swift; sourceTree = "<group>"; };
 		BB010020 /* TavsanNiyetiUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = TavsanNiyetiUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB010031 /* GununManisi.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GununManisi.swift; sourceTree = "<group>"; };
+		BB010032 /* GununManisiWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GununManisiWidget.swift; sourceTree = "<group>"; };
+		BB010033 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BB010034 /* GununManisiWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = GununManisiWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB010035 /* TavsanNiyeti.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TavsanNiyeti.entitlements; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -90,6 +122,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CC010008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -98,6 +137,7 @@
 			children = (
 				DD010002 /* TavsanNiyeti */,
 				DD010008 /* TavsanNiyetiUITests */,
+				DD010009 /* GununManisiWidget */,
 				DD010007 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -113,6 +153,7 @@
 				BB010013 /* Assets.xcassets */,
 				BB010017 /* PrivacyInfo.xcprivacy */,
 				BB010018 /* Info.plist */,
+				BB010035 /* TavsanNiyeti.entitlements */,
 				BB010027 /* ManiPaketleri.storekit */,
 			);
 			path = TavsanNiyeti;
@@ -122,6 +163,7 @@
 			isa = PBXGroup;
 			children = (
 				BB010002 /* Niyet.swift */,
+				BB010031 /* GununManisi.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -172,6 +214,7 @@
 			children = (
 				BB010000 /* TavsanNiyeti.app */,
 				BB010020 /* TavsanNiyetiUITests.xctest */,
+				BB010034 /* GununManisiWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -184,6 +227,15 @@
 			path = TavsanNiyetiUITests;
 			sourceTree = "<group>";
 		};
+		DD010009 /* GununManisiWidget */ = {
+			isa = PBXGroup;
+			children = (
+				BB010032 /* GununManisiWidget.swift */,
+				BB010033 /* Info.plist */,
+			);
+			path = GununManisiWidget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -194,10 +246,12 @@
 				CC010002 /* Sources */,
 				CC010001 /* Frameworks */,
 				CC010003 /* Resources */,
+				CC010010 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				HH010004 /* PBXTargetDependency */,
 			);
 			name = TavsanNiyeti;
 			productName = TavsanNiyeti;
@@ -222,6 +276,23 @@
 			productReference = BB010020 /* TavsanNiyetiUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		EE010003 /* GununManisiWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FF010004 /* Build configuration list for PBXNativeTarget "GununManisiWidget" */;
+			buildPhases = (
+				CC010007 /* Sources */,
+				CC010008 /* Frameworks */,
+				CC010009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = GununManisiWidget;
+			productName = GununManisiWidget;
+			productReference = BB010034 /* GununManisiWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -238,6 +309,9 @@
 					EE010002 = {
 						CreatedOnToolsVersion = 15.0;
 						TestTargetID = EE010001;
+					};
+					EE010003 = {
+						CreatedOnToolsVersion = 15.0;
 					};
 				};
 			};
@@ -256,6 +330,7 @@
 			targets = (
 				EE010001 /* TavsanNiyeti */,
 				EE010002 /* TavsanNiyetiUITests */,
+				EE010003 /* GununManisiWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -277,6 +352,14 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CC010009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA010035 /* maniler.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -305,6 +388,7 @@
 				AA010024 /* ProfilView.swift in Sources */,
 				AA010014 /* RabbitFortuneStageView.swift in Sources */,
 				AA010016 /* AppConfig.swift in Sources */,
+				AA010031 /* GununManisi.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -316,6 +400,16 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		CC010007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA010034 /* GununManisiWidget.swift in Sources */,
+				AA010032 /* GununManisi.swift in Sources */,
+				AA010033 /* Niyet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -323,6 +417,11 @@
 			isa = PBXTargetDependency;
 			target = EE010001 /* TavsanNiyeti */;
 			targetProxy = HH010001 /* PBXContainerItemProxy */;
+		};
+		HH010004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EE010003 /* GununManisiWidget */;
+			targetProxy = HH010003 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -380,6 +479,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TavsanNiyeti/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = TavsanNiyeti/TavsanNiyeti.entitlements;
 				INFOPLIST_KEY_CFBundleDisplayName = "Tavşan Niyeti";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -406,6 +506,7 @@
 				EXCLUDED_SOURCE_FILE_NAMES = Secrets.plist;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = TavsanNiyeti/Info.plist;
+				CODE_SIGN_ENTITLEMENTS = TavsanNiyeti/TavsanNiyeti.entitlements;
 				INFOPLIST_KEY_CFBundleDisplayName = "Tavşan Niyeti";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -452,6 +553,56 @@
 			};
 			name = Release;
 		};
+		GG010007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = M8K3DY9568;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GununManisiWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Günün Manisi";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.burak.tavsanniyeti.GununManisi;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		GG010008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = M8K3DY9568;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = GununManisiWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Günün Manisi";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.burak.tavsanniyeti.GununManisi;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -478,6 +629,15 @@
 			buildConfigurations = (
 				GG010005 /* Debug */,
 				GG010006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		FF010004 /* Build configuration list for PBXNativeTarget "GununManisiWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				GG010007 /* Debug */,
+				GG010008 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

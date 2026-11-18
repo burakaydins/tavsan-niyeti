@@ -154,7 +154,7 @@ struct ManiPaketleriView: View {
 
     private var footnote: some View {
         VStack(spacing: 8) {
-            Text("Tek seferlik satın almadır, abonelik değildir. Ek haklar günlük ücretsiz hakların bitince kullanılır, süresi dolmaz ve bu telefonda saklanır; uygulamayı silersen kullanılmamış haklar geri gelmez. Ödeme Apple kimliğinden alınır.")
+            Text("Tek seferlik satın almadır, abonelik değildir. Ek haklar günlük ücretsiz hakların bitince kullanılır ve süresi dolmaz. iCloud açıksa haklar Apple kimliğine bağlı kalır; uygulamayı yeniden kursan da geri gelir. Ödeme Apple kimliğinden alınır.")
                 .font(.caption)
                 .foregroundColor(Theme.ikincil)
                 .multilineTextAlignment(.center)

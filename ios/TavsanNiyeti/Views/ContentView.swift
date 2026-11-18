@@ -1,4 +1,5 @@
 import SwiftUI
+import StoreKit
 
 public struct ContentView: View {
     @EnvironmentObject private var router: AppRouter
@@ -8,6 +9,9 @@ public struct ContentView: View {
     @ObservedObject private var store = PurchaseManager.shared
     @State private var showPaywall = false
     @Environment(\.openURL) private var openURL
+    @Environment(\.requestReview) private var requestReview
+    /// Açılan mani sayısı; belirli eşiklerde Apple'ın puanlama penceresi istenir
+    @AppStorage("opened_mani_count") private var openedCount = 0
     
     @State private var currentMani: Mani? = nil
     @State private var isPulling: Bool = false
@@ -194,14 +198,41 @@ public struct ContentView: View {
     }
 
     /// Özel mani istendi ama alınamadı: nedenini ve hakkın düşmediğini söyler
+    @ViewBuilder
     private func aiNotice(_ notice: NiyetService.AINotice) -> some View {
+        if notice == .noCredits {
+            noCreditsNotice
+        } else {
+            connectionNotice(notice)
+        }
+    }
+
+    /// Hak bitince: bu kartın geleneksel mani olduğunu, hakların ne zaman yenileneceğini ve paket seçeneğini söyler
+    private var noCreditsNotice: some View {
+        VStack(spacing: 4) {
+            Text("Bugünkü özel manilerin bitti; bu geleneksel bir mani.")
+                .foregroundColor(Theme.vurgu)
+            HStack(spacing: 4) {
+                Text("Haklar gece yarısı yenilenir ·").foregroundColor(Theme.ikincil)
+                Button("Paket al") { showPaywall = true }
+                    .fontWeight(.semibold)
+                    .foregroundColor(Theme.nazar)
+                    .disabled(isPulling)
+            }
+        }
+        .font(.caption)
+        .multilineTextAlignment(.center)
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func connectionNotice(_ notice: NiyetService.AINotice) -> some View {
         let text: String
         let icon: String
         switch notice {
         case .offline:
             icon = "wifi.slash"
             text = "İnternet bağlantısı yok; geleneksel mani çıktı. Özel hakkın düşmedi."
-        case .unavailable:
+        case .unavailable, .noCredits:
             icon = "exclamationmark.circle"
             text = "Özel mani şu an yazılamadı; geleneksel mani çıktı. Hakkın düşmedi."
         }
@@ -292,10 +323,22 @@ public struct ContentView: View {
                 self.isPulling = false
                 self.isRevealed = true
                 self.favManager.addToHistory(mani: niyet)
+                self.askForReviewIfNeeded()
             }
         }
     }
     
+    /// 5., 25. ve 75. manide puanlama penceresi istenir. Gösterip göstermemeye Apple karar verir
+    /// (yılda en fazla 3 kez); kullanıcı maniyi okuyabilsin diye birkaç saniye beklenir.
+    private func askForReviewIfNeeded() {
+        openedCount += 1
+        guard [5, 25, 75].contains(openedCount), !AppRouter.isUITest else { return }
+        Task { @MainActor in
+            try? await Task.sleep(nanoseconds: 3_000_000_000)
+            requestReview()
+        }
+    }
+
     // MARK: - ImageRenderer ile Kart Görseli Üretme
     @MainActor
     private func renderCardImage(mani: Mani) -> UIImage? {

@@ -26,6 +26,13 @@ public final class NiyetService: ObservableObject {
     /// Yerel havuzdaki toplam mani sayısı
     public var localCount: Int { localManiler.count }
 
+    /// Bugünün manisi (widget'la aynı seçim; bkz. GununManisi)
+    public var maniOfTheDay: Mani? {
+        guard var mani = GununManisi.mani(in: localManiler) else { return nil }
+        mani.source = "local"
+        return mani
+    }
+
     /// Bir kategorideki yerel mani sayısı
     public func localCount(for category: NiyetCategory) -> Int {
         localManiler.reduce(0) { $0 + ($1.category == category.rawValue ? 1 : 0) }
@@ -123,6 +130,8 @@ public final class NiyetService: ObservableObject {
             // Sunucuya göre bu paket bitmiş: kapat, sıradaki pakete geç
             store.markExhausted(pack.transactionID)
         }
+        // Ücretsiz hak da ek hak da yok: geleneksel mani verilir, kullanıcıya nedeni söylenir
+        if lastNotice == nil { lastNotice = .noCredits }
         return getRandomLocalMani(category: category)
     }
 
@@ -132,6 +141,8 @@ public final class NiyetService: ObservableObject {
         case offline
         /// Sunucu ya da yapay zekâ hizmeti yanıt vermedi
         case unavailable
+        /// Bugünkü ücretsiz özel haklar ve satın alınan ek haklar bitti
+        case noCredits
     }
 
     @Published public private(set) var lastNotice: AINotice? = nil

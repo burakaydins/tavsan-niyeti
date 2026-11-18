@@ -27,7 +27,9 @@ struct PurchasedPack: Codable, Equatable {
 }
 
 /// StoreKit 2 ile paket satışı ve ek özel mani hakları.
-/// Ek haklar günlük ücretsiz hak bittiğinde kullanılır; bu telefonda saklanır.
+/// Ek haklar günlük ücretsiz hak bittiğinde kullanılır. Telefonda ve kullanıcının kendi iCloud'unda
+/// (anahtar-değer deposu) saklanır; uygulama silinip yeniden kurulsa ya da telefon değişse de geri gelir.
+/// Hesap gerekmez; iCloud kapalıysa yalnızca telefonda kalır. Kullanım sayısını asıl sunucu tutar.
 @MainActor
 public final class PurchaseManager: ObservableObject {
     public static let shared = PurchaseManager()
@@ -44,9 +46,20 @@ public final class PurchaseManager: ObservableObject {
 
     private let storageKey = "purchased_mani_packs"
     private var updatesTask: Task<Void, Never>? = nil
+    private let cloud = NSUbiquitousKeyValueStore.default
 
     private init() {
         load()
+        // Başka bir cihazda (ya da yeniden kurulumdan önce) kaydedilen paketler iCloud'dan gelir
+        NotificationCenter.default.addObserver(
+            forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
+            object: cloud,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.mergeFromCloud() }
+        }
+        cloud.synchronize()
+        mergeFromCloud()
         // Uygulama kapalıyken tamamlanan ya da onay bekleyen (Satın Alma İzni) işlemleri yakala
         updatesTask = Task { [weak self] in
             for await result in Transaction.updates {
@@ -145,14 +158,40 @@ public final class PurchaseManager: ObservableObject {
     // MARK: - Saklama
 
     private func load() {
-        guard let data = UserDefaults.standard.data(forKey: storageKey),
-              let decoded = try? JSONDecoder().decode([PurchasedPack].self, from: data) else { return }
-        packs = decoded
+        packs = decode(UserDefaults.standard.data(forKey: storageKey))
     }
 
     private func save() {
-        if let data = try? JSONEncoder().encode(packs) {
-            UserDefaults.standard.set(data, forKey: storageKey)
+        guard let data = try? JSONEncoder().encode(packs) else { return }
+        UserDefaults.standard.set(data, forKey: storageKey)
+        cloud.set(data, forKey: storageKey)
+        cloud.synchronize()
+    }
+
+    private func decode(_ data: Data?) -> [PurchasedPack] {
+        guard let data, let decoded = try? JSONDecoder().decode([PurchasedPack].self, from: data) else { return [] }
+        return decoded
+    }
+
+    /// iCloud'daki kayıtları telefondakilerle birleştirir. Aynı işlem iki yerde varsa
+    /// kullanılan hak sayısının büyüğü alınır (kullanım hiç geri gitmez).
+    private func mergeFromCloud() {
+        let remote = decode(cloud.data(forKey: storageKey))
+        guard !remote.isEmpty else {
+            if !packs.isEmpty { save() } // ilk kez: telefondakileri iCloud'a da yaz
+            return
+        }
+        var merged = packs
+        for pack in remote {
+            if let i = merged.firstIndex(where: { $0.transactionID == pack.transactionID }) {
+                merged[i].used = max(merged[i].used, pack.used)
+            } else {
+                merged.append(pack)
+            }
+        }
+        if merged != packs || merged != remote {
+            packs = merged
+            save()
         }
     }
 }

@@ -8,6 +8,7 @@ final class TavsanNiyetiUITests: XCTestCase {
     /// Niyet Çek'e basınca video oynar ve mani kartı açılır
     func testNiyetCekmeAkisi() {
         let app = XCUIApplication()
+        app.launchArguments += ["-UITestMode"]
         app.launch()
 
         let pullButton = app.buttons["Niyet Çek"]
@@ -33,6 +34,7 @@ final class TavsanNiyetiUITests: XCTestCase {
 
     private func ekranTuru(buyukYazi: Bool) {
         let app = XCUIApplication()
+        app.launchArguments += ["-UITestMode"]
         if buyukYazi {
             app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
         }

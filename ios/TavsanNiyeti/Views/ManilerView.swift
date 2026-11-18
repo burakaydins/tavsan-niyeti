@@ -16,6 +16,10 @@ struct ManilerView: View {
                         title: "Maniler",
                         subtitle: "\(NiyetCategory.allCases.count) kategori · \(service.localCount.formatted(.number.locale(Locale(identifier: "tr_TR")))) mani"
                     )
+                    if let mani = service.maniOfTheDay {
+                        GununManisiCard(mani: mani)
+                    }
+
                     Text("Bir kategori seç, tavşan o sandıktan zarf çeksin.")
                         .font(.subheadline)
                         .foregroundColor(Theme.ikincil)
@@ -75,5 +79,71 @@ private struct CategoryCard: View {
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
         .accessibilityHint("Niyet ekranında bu kategoriyi seçer")
+    }
+}
+
+/// Maniler sekmesinin başındaki "Günün Manisi" kartı. Her gün değişir; ana ekran widget'ı da aynı maniyi gösterir.
+private struct GununManisiCard: View {
+    let mani: Mani
+    @ObservedObject private var favorites = FavoritesManager.shared
+
+    private var label: (icon: String, title: String) { NiyetCategory.label(for: mani.category) }
+
+    private var shareText: String {
+        """
+        Tavşan Niyeti · Günün Manisi
+
+        \(mani.lines.joined(separator: "\n"))
+
+        \(AppConfig.appStoreURL)
+        """
+    }
+
+    var body: some View {
+        VStack(spacing: 12) {
+            HStack(spacing: 6) {
+                Label("Günün Manisi", systemImage: "sun.max")
+                    .font(.caption.weight(.semibold))
+                    .foregroundColor(Theme.muhur)
+                    .lineLimit(1)
+                    .fixedSize()
+                TagChip(icon: label.icon, title: label.title)
+                Spacer(minLength: 4)
+                ShareLink(item: shareText) {
+                    Image(systemName: "square.and.arrow.up")
+                        .font(.system(size: 16))
+                        .foregroundColor(Theme.vurgu)
+                        .frame(width: 32, height: 32)
+                }
+                .accessibilityLabel("Günün manisini paylaş")
+                Button {
+                    UIImpactFeedbackGenerator(style: .medium).impactOccurred()
+                    favorites.toggleFavorite(mani: mani)
+                } label: {
+                    Image(systemName: favorites.isFavorite(mani: mani) ? "heart.fill" : "heart")
+                        .font(.system(size: 17))
+                        .foregroundColor(favorites.isFavorite(mani: mani) ? Theme.muhur : Theme.vurgu)
+                        .frame(width: 32, height: 32)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(favorites.isFavorite(mani: mani) ? "Favorilerden çıkar" : "Favorilere ekle")
+            }
+
+            VStack(spacing: 4) {
+                ForEach(Array(mani.lines.enumerated()), id: \.offset) { _, line in
+                    Text(line)
+                        .font(Theme.maniLine(.body))
+                        .foregroundColor(Theme.metin)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .combine)
+        }
+        .padding(16)
+        .background(Theme.kart)
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Theme.altin.opacity(0.6), lineWidth: 1.2))
     }
 }
