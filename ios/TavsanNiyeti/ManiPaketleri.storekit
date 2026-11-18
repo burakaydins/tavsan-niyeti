@@ -1,0 +1,45 @@
+{
+  "identifier": "509871AB-027D-498E-913F-1D6349F6391F",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "6745000001",
+      "localizations": [
+        {
+          "description": "Günlük hakkın bitince kullanılacak 10 özel mani.",
+          "displayName": "10 Özel Mani",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.burak.tavsanniyeti.mani10",
+      "referenceName": "10 Özel Mani",
+      "type": "Consumable"
+    },
+    {
+      "displayPrice": "59.99",
+      "familyShareable": false,
+      "internalID": "6745000002",
+      "localizations": [
+        {
+          "description": "Günlük hakkın bitince kullanılacak 30 özel mani.",
+          "displayName": "30 Özel Mani",
+          "locale": "tr"
+        }
+      ],
+      "productID": "com.burak.tavsanniyeti.mani30",
+      "referenceName": "30 Özel Mani",
+      "type": "Consumable"
+    }
+  ],
+  "settings": {
+    "_locale": "tr",
+    "_storefront": "TUR"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 2,
+    "minor": 0
+  }
+}

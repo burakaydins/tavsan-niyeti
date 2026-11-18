@@ -76,6 +76,11 @@ public final class FavoritesManager: ObservableObject {
         saveHistory()
     }
     
+    public func removeFromHistory(mani: Mani) {
+        history.removeAll(where: { $0.id == mani.id })
+        saveHistory()
+    }
+
     public func clearAllHistory() {
         history.removeAll()
         saveHistory()

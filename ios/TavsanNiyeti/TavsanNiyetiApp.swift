@@ -11,7 +11,7 @@ struct TavsanNiyetiApp: App {
                     SplashScreenView()
                         .transition(.opacity)
                 } else {
-                    ContentView()
+                    RootTabView()
                         .transition(.opacity)
                 }
             }

@@ -1,255 +1,306 @@
 import SwiftUI
 
-public struct NiyetDefteriView: View {
+// Favoriler ve Geçmiş sekmeleri (eski "Niyet Defterim" sayfasının yerini aldı)
+
+// MARK: - Favoriler
+
+struct FavorilerView: View {
     @ObservedObject private var manager = FavoritesManager.shared
-    @ObservedObject private var quotaManager = QuotaManager.shared
-    @Environment(\.dismiss) private var dismiss
-    
-    @State private var selectedTab: Int = 0 // 0: Favoriler, 1: Geçmiş, 2: Gizlilik & KVKK
-    
-    public init() {}
-    
-    public var body: some View {
-        NavigationStack {
-            ZStack {
-                Color(red: 0.98, green: 0.96, blue: 0.93)
-                    .ignoresSafeArea()
-                
-                VStack(spacing: 16) {
-                    // Segment Seçici (3 Sekmeli)
-                    Picker("Sayfa", selection: $selectedTab) {
-                        Text("Favoriler (\(manager.favorites.count))").tag(0)
-                        Text("Geçmiş (\(manager.history.count))").tag(1)
-                        Text("Gizlilik & KVKK").tag(2)
-                    }
-                    .pickerStyle(.segmented)
-                    .padding(.horizontal)
-                    .padding(.top, 8)
-                    
-                    if selectedTab == 0 {
-                        favoritesList
-                    } else if selectedTab == 1 {
-                        historyList
+    @EnvironmentObject private var router: AppRouter
+    /// nil: Tümü
+    @State private var filter: String? = nil
+
+    /// Favorilerde geçen kategoriler, ilk görülme sırasıyla
+    private var categoriesInFavorites: [String] {
+        var seen = Set<String>()
+        return manager.favorites.map(\.category).filter { seen.insert($0).inserted }
+    }
+
+    private var filtered: [Mani] {
+        guard let filter else { return manager.favorites }
+        return manager.favorites.filter { $0.category == filter }
+    }
+
+    var body: some View {
+        ZStack {
+            Theme.background
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    ScreenHeader(
+                        title: "Favoriler",
+                        subtitle: manager.favorites.isEmpty
+                            ? "Beğendiğin maniler burada saklanır"
+                            : "\(manager.favorites.count) mani kalbinde saklı"
+                    )
+
+                    if manager.favorites.isEmpty {
+                        EmptyStateView(
+                            icon: "heart",
+                            title: "Henüz favorin yok",
+                            message: "Açılan mani kartındaki kalbe dokununca mani buraya eklenir.",
+                            actionTitle: "Niyet Çek"
+                        ) { router.tab = .niyet }
                     } else {
-                        privacyAndKvkkView
-                    }
-                }
-            }
-            .navigationTitle("📖 Niyet Defterim")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Kapat") {
-                        dismiss()
-                    }
-                    .foregroundColor(Color(red: 0.45, green: 0.28, blue: 0.18))
-                    .fontWeight(.bold)
-                }
-            }
-        }
-    }
-    
-    // MARK: - Favoriler Listesi
-    private var favoritesList: some View {
-        Group {
-            if manager.favorites.isEmpty {
-                emptyStateView(
-                    icon: "heart.slash",
-                    title: "Henüz Favorin Yok",
-                    subtitle: "Beğendiğin niyetlerin üzerindeki kalp butonuna dokunarak buraya ekleyebilirsin."
-                )
-            } else {
-                List {
-                    ForEach(manager.favorites) { mani in
-                        ManiRowView(mani: mani)
-                            .listRowBackground(Color.clear)
-                            .listRowSeparator(.hidden)
-                            .padding(.vertical, 4)
-                    }
-                    .onDelete(perform: manager.removeFromFavorites)
-                }
-                .listStyle(.plain)
-            }
-        }
-    }
-    
-    // MARK: - Geçmiş Listesi
-    private var historyList: some View {
-        Group {
-            if manager.history.isEmpty {
-                emptyStateView(
-                    icon: "clock.arrow.circlepath",
-                    title: "Geçmiş Temiz",
-                    subtitle: "Çektiğin tüm niyetler burada kronolojik olarak listelenir."
-                )
-            } else {
-                VStack(spacing: 8) {
-                    HStack {
-                        Spacer()
-                        Button(role: .destructive) {
-                            manager.clearAllHistory()
-                        } label: {
-                            Label("Geçmişi Temizle", systemImage: "trash")
-                                .font(.caption)
+                        filterBar
+                        LazyVStack(spacing: 12) {
+                            ForEach(filtered) { mani in
+                                ManiListCard(mani: mani, trailingText: Self.dayLabel(mani.date))
+                                    .contextMenu {
+                                        Button(role: .destructive) {
+                                            manager.toggleFavorite(mani: mani)
+                                        } label: {
+                                            Label("Favorilerden çıkar", systemImage: "heart.slash")
+                                        }
+                                    }
+                            }
                         }
-                        .padding(.trailing)
                     }
-                    
-                    List {
-                        ForEach(manager.history) { mani in
-                            ManiRowView(mani: mani)
-                                .listRowBackground(Color.clear)
-                                .listRowSeparator(.hidden)
-                                .padding(.vertical, 4)
-                        }
-                        .onDelete(perform: manager.removeFromHistory)
-                    }
-                    .listStyle(.plain)
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 24)
+            }
+        }
+        .onChange(of: manager.favorites.count) { _ in
+            // Seçili kategoride favori kalmadıysa Tümü'ne dön
+            if let filter, !categoriesInFavorites.contains(filter) { self.filter = nil }
+        }
+    }
+
+    private var filterBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                filterChip(title: "Tümü", value: nil)
+                ForEach(categoriesInFavorites, id: \.self) { raw in
+                    filterChip(title: NiyetCategory.label(for: raw).title, value: raw)
                 }
             }
         }
     }
-    
-    // MARK: - Gizlilik ve KVKK Metni (SRS v2 Madde 6)
-    private var privacyAndKvkkView: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 18) {
-                // Günlük Kota Bilgi Kartı
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Label("Günlük Kısmet Kotası", systemImage: "chart.bar.fill")
-                            .font(.headline)
-                            .foregroundColor(Color(red: 0.45, green: 0.28, blue: 0.18))
-                        Spacer()
-                        Text("\(quotaManager.remainingAIQuota) / \(quotaManager.dailyMaxAIQuota) Hak Kaldı")
-                            .font(.subheadline)
-                            .fontWeight(.bold)
-                            .foregroundColor(.purple)
-                    }
-                    
-                    Text("Günde 3 adet kişiye özel yıldız niyet hakkın bulunur. Hakların her gece yarısı yenilenir. 500'lük geleneksel mani havuzundan ise dilediğin kadar sınırsız niyet çekebilirsin.")
-                        .font(.caption)
-                        .foregroundColor(.secondary)
-                }
-                .padding(14)
-                .background(Color.white)
-                .cornerRadius(12)
-                .shadow(color: .black.opacity(0.04), radius: 3)
-                
-                // KVKK & Gizlilik Açıklaması
-                VStack(alignment: .leading, spacing: 10) {
-                    Label("KVKK ve Gizlilik Bildirimi", systemImage: "shield.checkerboard")
-                        .font(.headline)
-                        .foregroundColor(Color(red: 0.35, green: 0.22, blue: 0.15))
-                    
-                    Text("""
-                    • **Kişisel Veri Toplanmaz:** Uygulama kullanıcı adı, e-posta, konum veya kimlik bilgisi toplamaz.
-                    
-                    • **Yerel Saklama:** Favorilediğiniz maniler ve geçmiş niyetleriniz yalnızca bu cihazda yerel olarak saklanır; hiçbir sunucuya aktarılmaz.
-                    
-                    • **Çevrimdışı Çalışma:** Uygulama tamamen internetsiz çalışabilen 500 adetlik gömülü bir halk edebiyatı arşivine sahiptir.
-                    
-                    • **Geleneksel Kültür Projesi:** Bu uygulama geleneksel sokak niyetçiliği kültürünü yaşatmak amacıyla tasarlanmış nostaljik bir deneyimdir.
-                    """)
-                    .font(.footnote)
-                    .lineSpacing(4)
-                    .foregroundColor(Color(red: 0.30, green: 0.25, blue: 0.20))
-                }
-                .padding(16)
-                .background(Color.white)
-                .cornerRadius(12)
-                .shadow(color: .black.opacity(0.04), radius: 3)
-            }
-            .padding()
-        }
-    }
-    
-    // MARK: - Boş Durum Görünümü
-    private func emptyStateView(icon: String, title: String, subtitle: String) -> some View {
-        VStack(spacing: 14) {
-            Spacer()
-            Image(systemName: icon)
-                .font(.system(size: 48))
-                .foregroundColor(Color(red: 0.65, green: 0.55, blue: 0.45))
-            
+
+    private func filterChip(title: String, value: String?) -> some View {
+        let isSelected = filter == value
+        return Button {
+            withAnimation(.easeInOut(duration: 0.2)) { filter = value }
+        } label: {
             Text(title)
-                .font(.system(.headline, design: .serif))
-                .foregroundColor(Color(red: 0.35, green: 0.22, blue: 0.15))
-            
-            Text(subtitle)
-                .font(.system(.subheadline, design: .serif))
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 32)
-            Spacer()
+                .font(.subheadline.weight(.semibold))
+                .foregroundColor(isSelected ? .white : Theme.metin)
+                .padding(.horizontal, 14)
+                .padding(.vertical, 8)
+                .background(isSelected ? Theme.vurgu : Color.white)
+                .clipShape(Capsule())
+                .overlay(Capsule().strokeBorder(isSelected ? Color.clear : Theme.kenar, lineWidth: 1))
         }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? .isSelected : [])
+    }
+
+    /// "Bugün", "Dün" ya da "14 Kas"
+    static func dayLabel(_ date: Date?) -> String {
+        guard let date else { return "" }
+        let cal = Calendar.current
+        if cal.isDateInToday(date) { return "Bugün" }
+        if cal.isDateInYesterday(date) { return "Dün" }
+        return DateFormats.shortDay.string(from: date)
     }
 }
 
-// MARK: - Mani Satır Tasarımı
-struct ManiRowView: View {
-    let mani: Mani
+// MARK: - Geçmiş
+
+struct GecmisView: View {
     @ObservedObject private var manager = FavoritesManager.shared
-    
+    @EnvironmentObject private var router: AppRouter
+    @State private var confirmClear = false
+
+    /// Geçmişi güne göre gruplar (en yeni gün en üstte)
+    private var sections: [(title: String, items: [Mani])] {
+        let cal = Calendar.current
+        var result: [(String, [Mani])] = []
+        var currentDay: Date? = nil
+        for mani in manager.history {
+            let day = cal.startOfDay(for: mani.date ?? .distantPast)
+            if day != currentDay {
+                currentDay = day
+                result.append((Self.sectionTitle(day), []))
+            }
+            result[result.count - 1].1.append(mani)
+        }
+        return result
+    }
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                HStack(spacing: 4) {
-                    Text(categoryIcon(for: mani.category))
-                    Text(mani.category.capitalized)
+        ZStack {
+            Theme.background
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    ScreenHeader(title: "Geçmiş", subtitle: "Çektiğin her zarf burada")
+
+                    if manager.history.isEmpty {
+                        EmptyStateView(
+                            icon: "clock",
+                            title: "Henüz zarf çekmedin",
+                            message: "Çektiğin son 50 mani burada saklanır.",
+                            actionTitle: "Niyet Çek"
+                        ) { router.tab = .niyet }
+                    } else {
+                        ForEach(Array(sections.enumerated()), id: \.offset) { index, section in
+                            HStack {
+                                Text(section.title.uppercased(with: Locale(identifier: "tr_TR")))
+                                    .font(.caption.weight(.semibold))
+                                    .tracking(0.8)
+                                    .foregroundColor(Theme.ikincil)
+                                Spacer()
+                                if index == 0 {
+                                    Button("Temizle") { confirmClear = true }
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundColor(Theme.muhur)
+                                }
+                            }
+                            .padding(.top, index == 0 ? 0 : 8)
+
+                            ForEach(section.items) { mani in
+                                ManiListCard(mani: mani, trailingText: Self.timeLabel(mani.date))
+                                    .contextMenu {
+                                        Button(role: .destructive) {
+                                            manager.removeFromHistory(mani: mani)
+                                        } label: {
+                                            Label("Geçmişten sil", systemImage: "trash")
+                                        }
+                                    }
+                            }
+                        }
+                    }
                 }
-                .font(.caption2)
-                .fontWeight(.bold)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(Color(red: 0.94, green: 0.89, blue: 0.80))
-                .clipShape(Capsule())
-                
-                if mani.source == "ai" {
-                    Label("Özel", systemImage: "sparkles")
-                        .font(.caption2)
-                        .foregroundColor(.purple)
+                .padding(.horizontal, 20)
+                .padding(.top, 16)
+                .padding(.bottom, 24)
+            }
+        }
+        .confirmationDialog("Geçmiş silinsin mi?", isPresented: $confirmClear, titleVisibility: .visible) {
+            Button("Geçmişi temizle", role: .destructive) { manager.clearAllHistory() }
+            Button("Vazgeç", role: .cancel) {}
+        } message: {
+            Text("Favorilerin silinmez.")
+        }
+    }
+
+    private static func sectionTitle(_ day: Date) -> String {
+        let cal = Calendar.current
+        if cal.isDateInToday(day) { return "Bugün" }
+        if cal.isDateInYesterday(day) { return "Dün" }
+        return DateFormats.longDay.string(from: day)
+    }
+
+    private static func timeLabel(_ date: Date?) -> String {
+        guard let date else { return "" }
+        return DateFormats.time.string(from: date)
+    }
+}
+
+// MARK: - Ortak parçalar
+
+enum DateFormats {
+    private static func make(_ format: String) -> DateFormatter {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "tr_TR")
+        f.setLocalizedDateFormatFromTemplate(format)
+        return f
+    }
+    static let shortDay = make("d MMM")
+    static let longDay = make("d MMMM")
+    static let time = make("HH:mm")
+}
+
+/// Favoriler ve Geçmiş'teki mani kartı: kategori etiketi, tarih/saat, kalp ve italik dizeler
+struct ManiListCard: View {
+    let mani: Mani
+    let trailingText: String
+    @ObservedObject private var manager = FavoritesManager.shared
+
+    private var isAI: Bool { mani.source == "ai" }
+
+    var body: some View {
+        let label = NiyetCategory.label(for: mani.category)
+        let isFavorite = manager.isFavorite(mani: mani)
+
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 6) {
+                TagChip(icon: label.icon, title: label.title)
+                if isAI {
+                    TagChip(icon: "sparkles", title: "Özel Kısmet", foreground: Theme.nazar, background: Theme.nazarZemin)
                 }
-                
-                Spacer()
-                
+                Spacer(minLength: 4)
+                Text(trailingText)
+                    .font(.caption)
+                    .foregroundColor(Theme.ikincil)
                 Button {
-                    let impact = UIImpactFeedbackGenerator(style: .light)
-                    impact.impactOccurred()
+                    UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     manager.toggleFavorite(mani: mani)
                 } label: {
-                    Image(systemName: manager.isFavorite(mani: mani) ? "heart.fill" : "heart")
-                        .foregroundColor(.red)
+                    Image(systemName: isFavorite ? "heart.fill" : "heart")
+                        .font(.subheadline)
+                        .foregroundColor(isFavorite ? Theme.muhur : Theme.ikincil)
+                        .frame(width: 32, height: 32)
+                        .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(isFavorite ? "Favorilerden çıkar" : "Favorilere ekle")
             }
-            
-            VStack(alignment: .leading, spacing: 4) {
-                ForEach(mani.lines, id: \.self) { line in
-                    Text(line)
-                        .font(.system(size: 15, design: .serif))
-                        .foregroundColor(Color(red: 0.25, green: 0.20, blue: 0.16))
+
+            HStack(alignment: .top, spacing: 12) {
+                RoundedRectangle(cornerRadius: 1.5)
+                    .fill(isAI ? Theme.nazar : Theme.altin)
+                    .frame(width: 3)
+                VStack(alignment: .leading, spacing: 4) {
+                    ForEach(Array(mani.lines.enumerated()), id: \.offset) { _, line in
+                        Text(line)
+                            .font(Theme.maniLine(.body))
+                            .foregroundColor(Theme.metin)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
+                .accessibilityElement(children: .combine)
             }
         }
-        .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color.white)
-                .shadow(color: .black.opacity(0.05), radius: 4, y: 2)
-        )
+        .padding(16)
+        .background(Theme.kart)
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
         .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .strokeBorder(Color(red: 0.88, green: 0.82, blue: 0.72), lineWidth: 1)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(isAI ? Theme.nazar : Theme.kenar, lineWidth: 1)
         )
     }
-    
-    private func categoryIcon(for cat: String) -> String {
-        switch cat {
-        case "ask": return "❤️"
-        case "kariyer": return "💼"
-        case "sans": return "🍀"
-        default: return "🌸"
+}
+
+struct EmptyStateView: View {
+    let icon: String
+    let title: String
+    let message: String
+    var actionTitle: String? = nil
+    var action: (() -> Void)? = nil
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 40, weight: .light))
+                .foregroundColor(Theme.altin)
+            Text(title)
+                .font(.system(.headline, design: .serif))
+                .foregroundColor(Theme.metin)
+            Text(message)
+                .font(.subheadline)
+                .foregroundColor(Theme.ikincil)
+                .multilineTextAlignment(.center)
+            if let actionTitle, let action {
+                Button(actionTitle, action: action)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundColor(Theme.muhur)
+                    .padding(.top, 4)
+            }
         }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 60)
+        .padding(.horizontal, 24)
     }
 }

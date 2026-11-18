@@ -24,3 +24,10 @@ xcuserdata/
 __pycache__/
 *.py[cod]
 generate_500_maniler.py
+
+# ================================
+# Ekran görüntüsü ara çıktıları (mağazaya yüklenenler: screenshots/final_63, iap_inceleme.png)
+# ================================
+screenshots/raw/
+screenshots/framed/
+screenshots/final/

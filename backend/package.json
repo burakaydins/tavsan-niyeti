@@ -1,12 +1,14 @@
 {
   "name": "tavsan-niyeti-backend",
   "version": "1.0.0",
+  "private": true,
+  "type": "module",
   "description": "Tavşan Niyeti için Vercel Serverless Gemini Proxy",
-  "main": "api/niyet.js",
   "scripts": {
     "dev": "vercel dev"
   },
-  "keywords": ["gemini", "tavsan-niyeti", "swiftui", "vercel"],
-  "author": "Burak",
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "@apple/app-store-server-library": "^1.5.0"
+  }
 }

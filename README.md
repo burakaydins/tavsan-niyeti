@@ -14,7 +14,7 @@ Geleneksel Türk sokak niyetçiliği kültürünü modern, minimalist ve akıcı
 
 ## ✨ Özellikler
 
-- **📜 500 Adetlik Geleneksel Mani Arşivi:** Anonim halk edebiyatından derlenmiş, 4 farklı temada (Aşk & Gönül, İş & Gelecek, Şans & Kısmet, Genel) tam 500 adet 4 satırlık geleneksel Türkçe mani.
+- **📜 1.500 Manilik Arşiv:** 15 kategoride (Aşk, Cilve, Hayat, İş, Para, Flört, Tutku, Ayrılık, Dostluk, İhanet, Dedikodu, İtiraf, Mizah, Gece, Motivasyon) 100'er adet, 4 dizeli ve 7 heceli Türkçe mani. Kaynak metinler `content/maniler/` altında; `python3 content/kontrol.py --yaz` denetleyip uygulamanın `maniler.json` dosyasını üretir.
 - **⚡️ %100 Çevrimdışı (Offline-First):** İnternet bağlantısı gerektirmeden, metroda veya uçak modunda bile anında niyet çekme.
 - **✨ Canlı Kişiselleştirilmiş Niyetler:** Günlük özel niyet modu ile temaya uygun taptaze maniler.
 - **🎨 Nostaljik Tasarım & Animasyon:** Parşömen dokusu, 3D çevrilen niyet kartı, Osmanlı tarzı kırmızı kabartmalı balmumu mühür damgası ve haptik titreşim geri bildirimi.
