@@ -31,3 +31,7 @@ generate_500_maniler.py
 screenshots/raw/
 screenshots/framed/
 screenshots/final/
+
+# Yerel çalışma notları (depoya girmez)
+CLAUDE.md
+.claude/
