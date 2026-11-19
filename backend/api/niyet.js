@@ -5,6 +5,8 @@
  * Ortam değişkenleri:
  *   GEMINI_API_KEY  (zorunlu)  Gemini API anahtarı. Yalnızca sunucuda durur, uygulamaya girmez.
  *   GEMINI_MODEL    (isteğe bağlı)  Model adı. Model değişirse uygulama güncellemesi gerekmez.
+ *   GEMINI_FALLBACK_MODEL (isteğe bağlı) İlk deneme başarısız olursa (503, 429, zaman aşımı) denenecek model.
+ *                   Tanımlı değilse aynı model bir kez daha denenir.
  *   RATE_LIMIT_PER_DAY (isteğe bağlı)  Bir IP adresinin günlük istek sınırı (varsayılan 30).
  *   UPSTASH_REDIS_REST_URL + UPSTASH_REDIS_REST_TOKEN  (isteğe bağlı, KV_REST_API_URL + KV_REST_API_TOKEN da olur)
  *       Tanımlıysa istek sınırı Redis'te kalıcı tutulur. Tanımlı değilse bellekteki kaba sınır kullanılır.
@@ -19,7 +21,11 @@ import { reservePackCredit } from "./_purchase.js";
 
 const DEFAULT_MODEL = "gemini-3.5-flash-lite";
 const MAX_LINE_LENGTH = 80;
-const GEMINI_TIMEOUT_MS = 8000;
+// Uygulama 9 sn bekler; iki deneme bu süreye sığmalı.
+const TOTAL_BUDGET_MS = 8200;
+const FIRST_ATTEMPT_MS = 4500;
+const MIN_RETRY_MS = 2500;
+const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 // Uygulamadaki NiyetCategory.promptTheme ile aynı tutulmalı.
@@ -158,53 +164,56 @@ Kurallar:
 4. JSON formatında 'lines' anahtarı altında 4 elemanlı dizi olarak döndür:
    {"lines": ["1. satır", "2. satır", "3. satır", "4. satır"]}`;
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), GEMINI_TIMEOUT_MS);
+  const requestBody = JSON.stringify({
+    contents: [{ parts: [{ text: "Bana 4 satırlık bir niyet manisi üret." }] }],
+    systemInstruction: { parts: [{ text: systemInstruction }] },
+    generationConfig: { temperature: 0.8, responseMimeType: "application/json" }
+  });
+
+  /// Tek bir Gemini isteği. Yeniden denenebilir hatalarda { retry: true } döner.
+  async function attempt(modelName, timeoutMs) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent`;
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
+        signal: controller.signal,
+        body: requestBody
+      });
+      if (!response.ok) {
+        console.error("Gemini API hatası:", response.status, modelName);
+        return { retry: RETRYABLE_STATUS.has(response.status) };
+      }
+      const data = await response.json();
+      const rawContent = data.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!rawContent) return { retry: true };
+      try {
+        return { lines: JSON.parse(rawContent).lines };
+      } catch {
+        return { retry: true };
+      }
+    } catch (error) {
+      console.error("Gemini isteği kesildi:", error && error.name ? error.name : "bilinmiyor", modelName);
+      return { retry: true };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
 
   try {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-
-    const geminiResponse = await fetch(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [{ text: "Bana 4 satırlık bir niyet manisi üret." }]
-          }
-        ],
-        systemInstruction: {
-          parts: [{ text: systemInstruction }]
-        },
-        generationConfig: {
-          temperature: 0.8,
-          responseMimeType: "application/json"
-        }
-      })
-    });
-
-    if (!geminiResponse.ok) {
-      console.error("Gemini API hatası:", geminiResponse.status);
+    const startedAt = Date.now();
+    let result = await attempt(model, FIRST_ATTEMPT_MS);
+    const remaining = TOTAL_BUDGET_MS - (Date.now() - startedAt);
+    if (!result.lines && result.retry && remaining >= MIN_RETRY_MS) {
+      const fallback = process.env.GEMINI_FALLBACK_MODEL || model;
+      result = await attempt(fallback, remaining);
+    }
+    if (!result.lines) {
       return res.status(502).json({ error: "Mani servisinden yanıt alınamadı." });
     }
-
-    const data = await geminiResponse.json();
-    const rawContent = data.candidates?.[0]?.content?.parts?.[0]?.text;
-
-    if (!rawContent) {
-      return res.status(502).json({ error: "Boş yanıt üretildi." });
-    }
-
-    let lines;
-    try {
-      lines = JSON.parse(rawContent).lines;
-    } catch (parseError) {
-      return res.status(422).json({ error: "Üretilen mani beklenen biçimde değil." });
-    }
+    const lines = result.lines;
 
     const valid =
       Array.isArray(lines) &&
@@ -227,7 +236,6 @@ Kurallar:
     console.error("İşlem hatası:", error && error.name ? error.name : "bilinmiyor");
     return res.status(500).json({ error: "Sunucu hatası oluştu." });
   } finally {
-    clearTimeout(timeout);
     if (credit && !delivered) {
       await credit.release();
     }
