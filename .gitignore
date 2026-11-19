@@ -35,3 +35,6 @@ screenshots/final/
 # Yerel çalışma notları (depoya girmez)
 CLAUDE.md
 .claude/
+
+# Büyük inceleme videosu depoya girmez
+appstore/*.mp4

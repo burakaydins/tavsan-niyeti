@@ -1,0 +1,29 @@
+Screen recording: attached (2:14, recorded on iPhone 13 with the submitted build 1.0 (3), starting from app launch: welcome screen, drawing an AI-written "Özel Kısmet" mani, reporting it with "Uygunsuz mu? Bildir", adding a favorite, drawing a traditional mani, using up the 3 free daily AI manis, buying the "10 Özel Mani" pack in the sandbox, drawing AI manis with the purchased credits (10 > 9 > 8), Maniler with Günün Manisi, Favoriler, Geçmiş, and Profil with the privacy policy, terms and support email).
+
+1. PURPOSE AND AUDIENCE
+Tavşan Niyeti brings a Turkish street tradition to the phone: a rabbit picks an envelope from a box and the envelope holds a short four-line folk poem (mani). The app is for Turkish-speaking adults who enjoy folk poetry and want a small daily moment of fun to share with friends. It is entertainment only; it gives no predictions or advice (stated in the onboarding screen and the Terms).
+
+2. HOW TO USE THE APP
+- No account, login or sign-in. Everything is available right after launch.
+- First launch shows a one-time welcome screen; tap "Başla".
+- Niyet tab: pick a category (Aşk, Hayat, İş ...), tap "Niyet Çek". The rabbit video plays and a mani card opens. The card can be shared or added to favorites.
+- The badge at the top right ("3/3") switches between "Özel Kısmet" (a new mani written by AI, 3 free per day) and "Geleneksel" (1,500 traditional folk manis bundled in the app, unlimited, works offline).
+- When the 3 free AI manis are used up, the card shows a note and a "Paket al" link. Packs can also be opened from Profil > "Özel mani paketi al".
+- Paid content: two consumable In-App Purchases, "10 Özel Mani" and "30 Özel Mani". Each purchased credit gives one extra AI-written mani after the daily free ones are used. No subscriptions.
+- Maniler tab: "Günün Manisi" (mani of the day) and 15 categories. Favoriler and Geçmiş tabs list saved and recent manis. Profil: remaining credits, daily reminder, privacy policy, terms, support.
+- Home screen widget "Günün Manisi" (small and medium).
+- Reporting: every AI-written mani has a "Bildir" link under the card that opens an email to us with the mani text. There is no user-generated content and no user-to-user interaction.
+
+3. EXTERNAL SERVICES
+- Google Gemini API: writes the "Özel Kısmet" manis. Called only from our own server (Vercel serverless function); the app sends only the chosen category. No personal data is sent.
+- Vercel: hosts that server and the privacy/terms/support pages.
+- Upstash Redis: daily request limits and counting used pack credits (keyed by IP for at most two days, and by Apple transaction ID).
+- Apple StoreKit 2 and App Store Server Library: In-App Purchases; the server verifies Apple-signed transactions.
+- iCloud key-value storage: keeps purchased credits on the user's own iCloud so they survive reinstalling.
+No analytics, ads, tracking or third-party sign-in.
+
+4. REGIONAL DIFFERENCES
+None. The app works the same in every country where it is available. All content is in Turkish. It is not distributed in the EU or China mainland.
+
+5. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not a regulated industry. The 1,500 traditional manis are anonymous Turkish folk poetry in the public domain, compiled and edited by us. The rabbit illustrations and video were created for this app and are owned by us.
