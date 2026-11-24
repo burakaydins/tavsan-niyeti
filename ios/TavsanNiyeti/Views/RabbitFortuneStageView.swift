@@ -39,25 +39,29 @@ public struct RabbitFortuneStageView: View {
     /// Bekleme yazısının ölçülen yüksekliği
     @State private var captionHeight: CGFloat = 0
 
-    private static let idleVideoMax: CGFloat = 230
+    /// iPad gibi geniş ekranlarda tavşan daha büyük gösterilir
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    private var isWide: Bool { sizeClass == .regular }
+
     private static let idleVideoMin: CGFloat = 120
+    private var idleVideoMax: CGFloat { isWide ? 360 : 230 }
 
     /// Beklerken videoya kalan yükseklik: yazı alanı her zaman tam görünür
     private var idleVideoHeight: CGFloat {
-        guard availableHeight > 0, captionHeight > 0 else { return Self.idleVideoMax }
-        return min(Self.idleVideoMax, max(Self.idleVideoMin, availableHeight - captionHeight - 4))
+        guard availableHeight > 0, captionHeight > 0 else { return idleVideoMax }
+        return min(idleVideoMax, max(Self.idleVideoMin, availableHeight - captionHeight - 4))
     }
 
     private static let cardOverlap: CGFloat = 28
-    private static let revealedVideoMax: CGFloat = 190
+    private var revealedVideoMax: CGFloat { isWide ? 300 : 190 }
     private static let revealedVideoMin: CGFloat = 80
 
     /// Kart açıkken videoya kalan yükseklik; yer çok darsa video gizlenir (0)
     private var revealedVideoHeight: CGFloat {
-        guard availableHeight > 0, cardHeight > 0 else { return Self.revealedVideoMax }
+        guard availableHeight > 0, cardHeight > 0 else { return revealedVideoMax }
         let room = availableHeight - cardHeight + Self.cardOverlap - 8
         if room < Self.revealedVideoMin { return 0 }
-        return min(Self.revealedVideoMax, room)
+        return min(revealedVideoMax, room)
     }
 
     public enum AnimationPhase {
@@ -234,7 +238,9 @@ public struct RabbitFortuneStageView: View {
                 }
                 
                 Spacer(minLength: 4)
-                
+
+                SpeakButton(mani: mani)
+
                 shareButton
                 
                 Button {
@@ -307,6 +313,7 @@ public struct RabbitFortuneStageView: View {
     
     // MARK: - Niyet Çekme Akışı (video + haptik + ses)
     private func startPullingSequence() {
+        SpeechManager.shared.stop()
         let id = runID + 1
         runID = id
         resetToIdle()

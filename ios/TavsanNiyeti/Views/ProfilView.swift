@@ -39,6 +39,7 @@ struct ProfilView: View {
                             .foregroundColor(Theme.ikincil)
                             .frame(maxWidth: .infinity)
                     }
+                    .readableContent()
                     .padding(.horizontal, 20)
                     .padding(.top, 16)
                     .padding(.bottom, 24)

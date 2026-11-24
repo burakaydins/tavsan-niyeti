@@ -63,6 +63,7 @@ public struct ContentView: View {
                 
                 actionControlsView
             }
+            .readableContent(maxWidth: 600)
             .padding(.horizontal, 20)
             .padding(.top, 8)
             .padding(.bottom, 12)
@@ -323,6 +324,7 @@ public struct ContentView: View {
                 self.isPulling = false
                 self.isRevealed = true
                 self.favManager.addToHistory(mani: niyet)
+                ReadingTracker.shared.markRead(niyet)
                 self.askForReviewIfNeeded()
             }
         }

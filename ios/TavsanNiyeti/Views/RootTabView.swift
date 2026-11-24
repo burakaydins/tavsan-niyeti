@@ -100,9 +100,9 @@ struct OnboardingView: View {
                             text: "Rozete dokunarak geleneksele geç: 1.500 halk manisi, internetsiz ve sınırsız."
                         )
                         OnboardingRow(
-                            icon: "sun.max", tint: Theme.altin,
-                            title: "Günün manisi",
-                            text: "Maniler sekmesinde her gün yeni bir mani seni bekler. Ana ekrana widget olarak da ekleyebilirsin."
+                            icon: "books.vertical", tint: Theme.altin,
+                            title: "Mani kütüphanesi",
+                            text: "Maniler sekmesinde 1.500 maniyi oku, kelimeyle ara, sesli dinle. Her gün yeni bir Günün Manisi; widget olarak ana ekranda da."
                         )
                     }
                     .padding(18)

@@ -38,3 +38,6 @@ CLAUDE.md
 
 # Büyük inceleme videosu depoya girmez
 appstore/*.mp4
+
+# Proje dışı çıktı klasörü
+Claude outputs/

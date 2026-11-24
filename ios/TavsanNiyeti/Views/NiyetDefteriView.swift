@@ -56,6 +56,7 @@ struct FavorilerView: View {
                         }
                     }
                 }
+                .readableContent()
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
                 .padding(.bottom, 24)
@@ -172,6 +173,7 @@ struct GecmisView: View {
                         }
                     }
                 }
+                .readableContent()
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
                 .padding(.bottom, 24)
@@ -234,6 +236,7 @@ struct ManiListCard: View {
                 Text(trailingText)
                     .font(.caption)
                     .foregroundColor(Theme.ikincil)
+                SpeakButton(mani: mani, size: 15, frame: 32)
                 Button {
                     UIImpactFeedbackGenerator(style: .light).impactOccurred()
                     manager.toggleFavorite(mani: mani)

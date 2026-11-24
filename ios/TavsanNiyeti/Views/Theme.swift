@@ -150,3 +150,10 @@ struct ScreenHeader: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
+
+extension View {
+    /// iPad gibi geniş ekranlarda içerik ortada, okunur genişlikte kalır; iPhone'da etkisizdir
+    func readableContent(maxWidth: CGFloat = 640) -> some View {
+        self.frame(maxWidth: maxWidth).frame(maxWidth: .infinity)
+    }
+}

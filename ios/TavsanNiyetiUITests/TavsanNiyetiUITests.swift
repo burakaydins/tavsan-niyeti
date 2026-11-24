@@ -55,14 +55,13 @@ final class TavsanNiyetiUITests: XCTestCase {
         let favori = app.buttons["Favorilere ekle"]
         if favori.exists { favori.tap() }
 
-        let sekmeler = app.tabBars.buttons
-        sekmeler["Maniler"].tap()
+        sekme(app, "Maniler")
         ekle(app, "\(onEk)_3_maniler")
 
-        sekmeler["Favoriler"].tap()
+        sekme(app, "Favoriler")
         ekle(app, "\(onEk)_4_favoriler")
 
-        sekmeler["Geçmiş"].tap()
+        sekme(app, "Geçmiş")
         ekle(app, "\(onEk)_5_gecmis")
         let temizle = app.buttons["Temizle"]
         if temizle.waitForExistence(timeout: 3) {
@@ -77,10 +76,75 @@ final class TavsanNiyetiUITests: XCTestCase {
             ekle(app, "\(onEk)_6_gecmis_bos")
         }
 
-        sekmeler["Profil"].tap()
+        sekme(app, "Profil")
         ekle(app, "\(onEk)_7_profil")
         app.swipeUp()
         ekle(app, "\(onEk)_8_profil_alt")
+    }
+
+    /// Mani kütüphanesi: arama, kategori sayfası, mani ayrıntısı ve sesli okuma; iPad'de yatay ekran
+    func testKutuphane() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-UITestMode"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Niyet Çek"].waitForExistence(timeout: 20), "Niyet Çek butonu görünmedi")
+        sleep(2)
+
+        sekme(app, "Maniler")
+        let arama = app.textFields["Manilerde ara: gül, yar, sabır…"]
+        XCTAssertTrue(arama.waitForExistence(timeout: 5), "Arama kutusu yok")
+        ekle(app, "kutuphane_1_maniler")
+
+        arama.tap()
+        if !app.keyboards.firstMatch.waitForExistence(timeout: 3) { arama.tap() }
+        sleep(1)
+        arama.typeText("gül")
+        sleep(1)
+        ekle(app, "kutuphane_2_arama")
+        app.buttons["Aramayı temizle"].tap()
+        if app.keyboards.count > 0 { app.swipeDown() }
+
+        let ask = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Aşk'")).firstMatch
+        XCTAssertTrue(ask.waitForExistence(timeout: 5), "Aşk kategorisi yok")
+        ask.tap()
+        XCTAssertTrue(app.buttons["Bu sandıktan zarf çek"].waitForExistence(timeout: 5), "Kategori sayfası açılmadı")
+        sleep(1)
+        ekle(app, "kutuphane_3_kategori")
+
+        let kart = app.otherElements.matching(NSPredicate(format: "label CONTAINS 'Kahve fincanı dolu'")).firstMatch
+        if kart.waitForExistence(timeout: 3) { kart.tap() } else { app.staticTexts["Kahve fincanı dolu,"].tap() }
+        XCTAssertTrue(app.buttons["Kapat"].waitForExistence(timeout: 5), "Mani ayrıntısı açılmadı")
+        sleep(1)
+        ekle(app, "kutuphane_4_ayrinti")
+        let oku = app.buttons["Maniyi sesli oku"].firstMatch
+        XCTAssertTrue(oku.exists, "Sesli oku düğmesi yok")
+        oku.tap()
+        XCTAssertTrue(app.buttons["Okumayı durdur"].firstMatch.waitForExistence(timeout: 5), "Okuma başlamadı")
+        ekle(app, "kutuphane_5_okuyor")
+        app.buttons["Kapat"].tap()
+        sleep(1)
+        ekle(app, "kutuphane_6_okundu")
+
+        // iPad: geniş pencerede yatay ekranı da dene
+        if app.windows.firstMatch.frame.width > 700 {
+            XCUIDevice.shared.orientation = .landscapeLeft
+            sleep(2)
+            sekme(app, "Niyet")
+            sleep(1)
+            ekle(app, "ipad_yatay_niyet")
+            app.buttons["Niyet Çek"].tap()
+            XCTAssertTrue(app.buttons["Başka Bir Zarf Çek"].waitForExistence(timeout: 40), "Yatayda kart açılmadı")
+            sleep(1)
+            ekle(app, "ipad_yatay_mani")
+            XCUIDevice.shared.orientation = .portrait
+        }
+    }
+
+    /// iPhone'da alt çubuk, iPad'de üstteki sekme çubuğu
+    private func sekme(_ app: XCUIApplication, _ ad: String) {
+        let tab = app.tabBars.buttons[ad]
+        if tab.exists { tab.tap(); return }
+        app.buttons[ad].firstMatch.tap()
     }
 
     private func ekle(_ app: XCUIApplication, _ ad: String) {

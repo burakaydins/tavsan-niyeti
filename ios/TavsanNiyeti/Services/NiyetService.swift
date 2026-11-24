@@ -33,6 +33,42 @@ public final class NiyetService: ObservableObject {
         return mani
     }
 
+    /// Bir kategorideki bütün yerel maniler (kütüphane için, dosyadaki sırayla)
+    public func localManiler(for category: NiyetCategory) -> [Mani] {
+        localManiler.filter { $0.category == category.rawValue }.map { mani in
+            var item = mani
+            item.source = "local"
+            return item
+        }
+    }
+
+    /// Yerel manilerde arama: büyük-küçük harf ve şapka/nokta farkı gözetmeden, Türkçe kurallarıyla.
+    /// Her kelime manide geçmeli (ör. "gül bahçe").
+    public func searchLocal(_ query: String, limit: Int = 60) -> [Mani] {
+        let words = Self.fold(query).split(separator: " ").map(String.init).filter { !$0.isEmpty }
+        guard !words.isEmpty else { return [] }
+        var results: [Mani] = []
+        for mani in localManiler {
+            let text = Self.fold(mani.lines.joined(separator: " "))
+            if words.allSatisfy({ text.contains($0) }) {
+                var item = mani
+                item.source = "local"
+                results.append(item)
+                if results.count >= limit { break }
+            }
+        }
+        return results
+    }
+
+    /// Arama için metni sadeleştirir: "Gönül" → "gonul", "IŞIK" → "isik"
+    private static func fold(_ text: String) -> String {
+        text.lowercased(with: Locale(identifier: "tr_TR"))
+            .folding(options: [.diacriticInsensitive, .caseInsensitive], locale: Locale(identifier: "tr_TR"))
+            .replacingOccurrences(of: "ı", with: "i")
+            .components(separatedBy: CharacterSet.letters.union(.whitespaces).inverted)
+            .joined()
+    }
+
     /// Bir kategorideki yerel mani sayısı
     public func localCount(for category: NiyetCategory) -> Int {
         localManiler.reduce(0) { $0 + ($1.category == category.rawValue ? 1 : 0) }
