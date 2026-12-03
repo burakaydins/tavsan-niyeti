@@ -19,7 +19,7 @@ struct GununManisiWidget: Widget {
             GununManisiView(entry: entry)
         }
         .configurationDisplayName("Günün Manisi")
-        .description("Her gün yeni bir halk manisi. Dokununca Tavşan Niyeti açılır.")
+        .description("Her gün yeni bir mani. Dokununca Tavşan Niyeti açılır.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }
 }

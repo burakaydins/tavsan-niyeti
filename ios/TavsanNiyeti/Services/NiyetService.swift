@@ -23,6 +23,9 @@ public final class NiyetService: ObservableObject {
         loadLocalPool()
     }
     
+    /// Bütün yerel maniler (atölyedeki kafiye önerileri ve Günün Oyunu için)
+    var havuz: [Mani] { localManiler }
+
     /// Yerel havuzdaki toplam mani sayısı
     public var localCount: Int { localManiler.count }
 

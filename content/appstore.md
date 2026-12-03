@@ -7,7 +7,7 @@ Mağaza sayfasına girecek metinler. "Fal" kelimesi bilerek kullanılmadı (App 
 | Alan | Değer |
 |---|---|
 | Ad (en çok 30) | Tavşan Niyeti |
-| Alt başlık (en çok 30) | Halk manileri ve tavşan zarfı |
+| Alt başlık (en çok 30) | Mani yaz, zarfla gönder |
 | Paket kimliği | com.burak.tavsanniyeti |
 | SKU | tavsanniyeti01 |
 | Birincil dil | Türkçe |
@@ -21,16 +21,23 @@ Mağaza sayfasına girecek metinler. "Fal" kelimesi bilerek kullanılmadı (App 
 
 ## Tanıtım metni (en çok 170)
 
-Tavşan sandığa uzanır, bir zarf çeker, zarftan sana bir mani çıkar. 15 kategoride 1.500 geleneksel mani ve sana özel yazılan yeni maniler seni bekliyor.
+Kendi manini yaz: heceleri sayalım, kafiyeyi birlikte bulalım. Sonra tavşanın zarfına koy, sevdiğine gönder.
 
 ## Açıklama (en çok 4000)
 
-Eski sokakların neşeli geleneği cebinde: Tavşan Niyeti.
+Kendi manini yaz, tavşanın zarfıyla sevdiğine gönder.
 
-Bir kategori seç, "Niyet Çek"e dokun. Tavşan sandığa uzanır, bir zarf çeker ve zarftan sana dört dizelik bir mani çıkar. Gülümseten, düşündüren, bazen de tam yerine oturan maniler…
+MANİ ATÖLYESİ
+Mani dört dizedir, her dize yedi hece. Sen yazarken Tavşan Niyeti heceleri sayar, kafiyeyi denetler, takıldığında kelime önerir. Yazdıkların telefonunda saklanır.
 
-15 KATEGORİ, 1.500 MANİ
-Aşk, Cilve, Hayat, İş, Para, Flört, Tutku, Ayrılık, Dostluk, İhanet, Dedikodu, İtiraf, Mizah, Gece ve Motivasyon. Her kategoride 100 mani, hepsi halk manisi ölçüsünde: dört dize, yedişer hece. Geleneksel maniler internetsiz de çalışır ve sınırsızdır.
+ZARFLA GÖNDER
+Manini bir bağlantıyla gönder. Arkadaşın dokununca tavşan onun için zarfı çeker, içinden senin manin çıkar. Arkadaşının uygulamayı indirmesi gerekmez.
+
+GÜNÜN OYUNU
+Her gün beş mani, beş eksik dize. Kafiyeye uyanı bul, serini sürdür.
+
+TAVŞANIN SANDIĞI
+15 konuda 1.500 mani: oku, ara, sesli dinle ya da tavşana zarf çektir. İnternetsiz çalışır. Bu maniler halk manisi ölçüsünde, yapay zekâ ile yazıldı.
 
 SANA ÖZEL MANİLER
 "Özel Kısmet" ile tavşan seçtiğin konuda senin için yepyeni bir mani yazar. Her gün 3 özel mani ücretsizdir; daha fazlasını istersen tek seferlik mani paketleri alabilirsin. Abonelik yok.
@@ -79,6 +86,5 @@ Not: Cilve, Tutku ve İhanet manileri hafif aşk temalı; açık cinsellik içer
 ## İnceleme bilgileri (App Review)
 
 - Giriş gerekmez (demo hesap yok).
-- Not:
-  "Tavşan Niyeti geleneksel Türk halk manilerini gösteren bir eğlence uygulamasıdır. Kategori seçip 'Niyet Çek'e dokunun; bir mani kartı açılır. Üstteki rozet açıkken mani, sunucumuz üzerinden yapay zekâ ile yazılır (günde 3 ücretsiz); kartın altında 'Bu mani yapay zekâ ile yazıldı' notu ve 'Uygunsuz mu? Bildir' bağlantısı vardır. Ücretsiz haklar bitince tüketilebilir mani paketleri (Profil > Özel mani paketi al) kullanılabilir. Hesap ve kişisel veri yoktur."
+- Not: `appstore/inceleme-notu.txt` dosyasındaki metin.
 - İletişim: ad, telefon ve e-posta App Store Connect'te senin bilgilerinle doldurulur.

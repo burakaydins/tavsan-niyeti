@@ -43,14 +43,14 @@ Neden:
 
 ## 3. Tanıtım metni (170, her an değiştirilebilir)
 
-> Tavşan sandığa uzanır, zarfı çeker, sana bir mani çıkar. 1.500 halk manisi, her gün yeni bir Günün Manisi ve sana özel yazılan maniler.
+> Tavşan sandığa uzanır, zarfı çeker, sana bir mani çıkar. 1.500 mani, her gün yeni bir Günün Manisi ve sana özel yazılan maniler.
 
 (135 karakter) Özel günlerde değiştirilebilir: Sevgililer Günü'nde "Sevgiline bir mani gönder", yılbaşında "Yeni yılın ilk manisi".
 
 ## 4. Açıklamanın ilk üç satırı ("daha fazla"ya basmadan görünen kısım)
 
 > Eski sokakların neşeli geleneği cebinde: tavşan sandıktan bir zarf çeker, zarftan sana bir mani çıkar.
-> Aşk, hayat, dostluk, mizah… 15 kategoride 1.500 halk manisi; internetsiz ve sınırsız.
+> Aşk, hayat, dostluk, mizah… 15 kategoride 1.500 mani; internetsiz ve sınırsız.
 > Her gün yeni bir Günün Manisi ana ekranında: widget'ı ekle, sevdiğine gönder.
 
 Açıklamanın geri kalanı `content/appstore.md` ile aynı kalabilir; şu bölüm eklenmeli:
@@ -65,7 +65,7 @@ Not: Apple açıklamayı arama için dizinlemez; açıklama dönüşüm içindir
 Her ekran görüntüsünün üstüne kısa, büyük bir başlık:
 
 1. **"Tavşan senin için zarf çeksin"**: tavşanın zarf çektiği an (video karesi) ve Niyet Çek düğmesi.
-2. **"1.500 halk manisi, internetsiz"**: açılmış geleneksel mani kartı.
+2. **"1.500 mani, internetsiz"**: açılmış mani kartı.
 3. **"Sana özel, yepyeni maniler"**: Özel Kısmet kartı.
 4. **"Her gün yeni bir Günün Manisi"**: Maniler sekmesindeki kart ve ana ekrandaki widget.
 5. **"15 kategori: aşktan mizaha"**: Maniler ızgarası.

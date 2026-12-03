@@ -51,6 +51,10 @@ struct ManilerView: View {
                                 }
                             }
                             .padding(.top, 4)
+
+                            Text("1.500 mani, halk manisi ölçüsünde yapay zekâ ile yazıldı.")
+                                .font(.caption)
+                                .foregroundColor(Theme.ikincil)
                         } else {
                             searchResults
                         }
@@ -157,7 +161,7 @@ struct KategoriManileriView: View {
                                 .foregroundColor(category.tint)
                         }
                         .frame(width: 52, height: 52)
-                        ScreenHeader(title: category.title, subtitle: "\(all.count) halk manisi")
+                        ScreenHeader(title: category.title, subtitle: "\(all.count) mani")
                     }
 
                     progressCard(read: readCount, total: all.count)

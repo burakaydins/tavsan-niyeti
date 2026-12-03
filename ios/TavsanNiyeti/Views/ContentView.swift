@@ -102,7 +102,7 @@ public struct ContentView: View {
         let extra = store.extraCredits
         let on = preferAI && (quota > 0 || extra > 0)
         let label: String = {
-            guard preferAI else { return "Geleneksel" }
+            guard preferAI else { return "Sandıktan" }
             if quota > 0 { return "\(quota)/\(quotaManager.dailyMaxAIQuota)" }
             if extra > 0 { return "+\(extra)" }
             return "Hak bitti"
@@ -125,8 +125,8 @@ public struct ContentView: View {
             .clipShape(Capsule())
             .overlay(Capsule().strokeBorder((on ? Theme.nazar : Theme.vurgu).opacity(0.35), lineWidth: 1))
         }
-        .accessibilityLabel(preferAI ? "Özel mani açık, bugün \(quota) ücretsiz ve \(extra) ek hak kaldı" : "Geleneksel mani seçili")
-        .accessibilityHint("Özel ve geleneksel mani arasında geçiş yapar")
+        .accessibilityLabel(preferAI ? "Özel mani açık, bugün \(quota) ücretsiz ve \(extra) ek hak kaldı" : "Sandıktaki maniler seçili")
+        .accessibilityHint("Özel mani ve sandıktaki maniler arasında geçiş yapar")
     }
     
     // MARK: - Kategori Seçici
@@ -211,7 +211,7 @@ public struct ContentView: View {
     /// Hak bitince: bu kartın geleneksel mani olduğunu, hakların ne zaman yenileneceğini ve paket seçeneğini söyler
     private var noCreditsNotice: some View {
         VStack(spacing: 4) {
-            Text("Bugünkü özel manilerin bitti; bu geleneksel bir mani.")
+            Text("Bugünkü özel manilerin bitti; bu mani sandıktan.")
                 .foregroundColor(Theme.vurgu)
             HStack(spacing: 4) {
                 Text("Haklar gece yarısı yenilenir ·").foregroundColor(Theme.ikincil)
@@ -232,10 +232,10 @@ public struct ContentView: View {
         switch notice {
         case .offline:
             icon = "wifi.slash"
-            text = "İnternet bağlantısı yok; geleneksel mani çıktı. Özel hakkın düşmedi."
+            text = "İnternet bağlantısı yok; sandıktan mani çıktı. Özel hakkın düşmedi."
         case .unavailable, .noCredits:
             icon = "exclamationmark.circle"
-            text = "Özel mani şu an yazılamadı; geleneksel mani çıktı. Hakkın düşmedi."
+            text = "Özel mani şu an yazılamadı; sandıktan mani çıktı. Hakkın düşmedi."
         }
         return Label(text, systemImage: icon)
             .font(.caption)
@@ -250,7 +250,7 @@ public struct ContentView: View {
     private var quotaHint: some View {
         if quotaManager.remainingAIQuota > 0 {
             if !isRevealed {
-                Text("Günde \(quotaManager.dailyMaxAIQuota) özel mani hakkın var · geleneksel maniler sınırsız")
+                Text("Günde \(quotaManager.dailyMaxAIQuota) özel mani hakkın var · sandıktakiler sınırsız")
                     .font(.caption)
                     .foregroundColor(Theme.ikincil)
                     .multilineTextAlignment(.center)

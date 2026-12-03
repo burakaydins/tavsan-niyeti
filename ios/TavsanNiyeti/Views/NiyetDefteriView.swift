@@ -2,6 +2,28 @@ import SwiftUI
 
 // Favoriler ve Geçmiş sekmeleri (eski "Niyet Defterim" sayfasının yerini aldı)
 
+/// Defter sekmesi: Favoriler ve Geçmiş tek yerde
+struct DefterView: View {
+    @State private var gecmis = false
+
+    var body: some View {
+        Group {
+            if gecmis { GecmisView() } else { FavorilerView() }
+        }
+        .safeAreaInset(edge: .top, spacing: 0) {
+            Picker("Defter", selection: $gecmis) {
+                Text("Favoriler").tag(false)
+                Text("Geçmiş").tag(true)
+            }
+            .pickerStyle(.segmented)
+            .readableContent()
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
+            .background(Theme.krem)
+        }
+    }
+}
+
 // MARK: - Favoriler
 
 struct FavorilerView: View {
@@ -231,6 +253,9 @@ struct ManiListCard: View {
                 TagChip(icon: label.icon, title: label.title)
                 if isAI {
                     TagChip(icon: "sparkles", title: "Özel Kısmet", foreground: Theme.nazar, background: Theme.nazarZemin)
+                }
+                if mani.source == "user" {
+                    TagChip(icon: "pencil", title: "Senin manin")
                 }
                 Spacer(minLength: 4)
                 Text(trailingText)

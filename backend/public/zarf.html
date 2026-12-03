@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sana bir zarf var</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Tavşan sana bir zarf çekti"><meta property="og:description" content="İçinde senin için yazılmış bir mani var.">
+<meta property="og:image" content="https://tavsan-niyeti-backend.vercel.app/tavsan.jpg">
+<style>
+body{font:17px/1.5 -apple-system,system-ui,sans-serif;max-width:480px;margin:0 auto;padding:28px 20px;background:#F6EEDF;color:#2E1E15;text-align:center}
+h1{font:700 26px Georgia,serif;margin:0 0 16px;overflow-wrap:anywhere}
+video{width:100%;border-radius:20px;display:block}
+button,.uygulama{font:600 17px -apple-system,system-ui,sans-serif;color:#fff;background:#A8322A;border:0;border-radius:16px;padding:16px;width:100%;margin-top:20px;cursor:pointer}
+#kart{background:#FFFAF0;border:1px solid #E0CDB0;border-radius:20px;padding:24px 16px;margin-top:16px}
+#kart p{font:italic 21px/1.6 Georgia,serif;margin:0;overflow-wrap:anywhere}
+#kart #kimden{font:600 16px Georgia,serif;color:#A8322A;margin-top:14px}
+.uygulama{display:block;box-sizing:border-box;text-decoration:none;background:#6B3F26}
+small{display:block;color:#7A5D46;margin-top:14px}
+[hidden]{display:none!important}
+</style></head><body>
+<h1 id="baslik">Tavşan sana bir zarf çekecek</h1>
+<video id="video" src="/tavsan.mp4" poster="/tavsan.jpg" muted playsinline preload="auto"></video>
+<button id="ac">Zarfı aç</button>
+<div id="kart" hidden aria-live="polite"><div id="dizeler"></div><p id="kimden"></p></div>
+<a class="uygulama" id="uygulama" hidden href="https://apps.apple.com/app/id6836109874">Sen de bir mani yaz</a>
+<small id="not" hidden>Bu maniyi sana bağlantıyı gönderen kişi yazdı.</small>
+<script>
+const $ = id => document.getElementById(id);
+const kisalt = (s, n) => typeof s === "string" ? s.trim().slice(0, n) : "";
+let zarf = null;
+try {
+  // Mani adresin # sonrasında gelir; tarayıcı bu kısmı sunucuya göndermez
+  const kod = location.hash.slice(1).replace(/-/g, "+").replace(/_/g, "/");
+  const veri = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(kod), c => c.charCodeAt(0))));
+  const d = Array.isArray(veri.d) ? veri.d.slice(0, 4).map(x => kisalt(x, 60)) : [];
+  if (d.length === 4 && d.every(Boolean)) zarf = { d, kime: kisalt(veri.kime, 30), kimden: kisalt(veri.kimden, 30) };
+} catch {}
+if (!zarf) {
+  $("baslik").textContent = "Bu zarf boş çıktı";
+  $("ac").hidden = true; $("uygulama").hidden = false;
+} else if (zarf.kime) {
+  $("baslik").textContent = zarf.kime + ", sana bir zarf var";
+}
+function goster() {
+  if (!$("kart").hidden) return;
+  for (const dize of zarf.d) { const p = document.createElement("p"); p.textContent = dize; $("dizeler").append(p); }
+  $("kimden").textContent = zarf.kimden; $("kimden").hidden = !zarf.kimden;
+  for (const id of ["kart", "uygulama", "not"]) $(id).hidden = false;
+}
+$("ac").onclick = () => {
+  $("ac").hidden = true;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return goster();
+  $("video").onended = goster;
+  $("video").play().catch(goster);
+  setTimeout(goster, 4000); // video yüklenemezse de kart açılır
+};
+</script></body></html>

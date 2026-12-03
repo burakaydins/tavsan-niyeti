@@ -68,7 +68,7 @@ public struct SplashScreenView: View {
                 
                 Spacer()
                 
-                Text("Geleneksel Tavşan Niyeti • Halk Manileri")
+                Text("Mani yaz • Zarfla gönder")
                     .font(.system(size: 11, design: .serif))
                     .foregroundColor(Color(red: 0.60, green: 0.50, blue: 0.40))
                     .padding(.bottom, 24)

@@ -109,7 +109,7 @@ struct ProfilView: View {
                 Text("Tavşan Niyeti")
                     .font(.system(.title3, design: .serif).weight(.semibold))
                     .foregroundColor(Theme.metin)
-                Text("Geleneksel tavşan niyeti ve halk manileri. Favorilerin ve geçmişin bu telefonda saklanır.")
+                Text("Mani yaz, tavşanın zarfıyla gönder. Manilerin, favorilerin ve geçmişin bu telefonda saklanır.")
                     .font(.footnote)
                     .foregroundColor(Theme.ikincil)
                     .fixedSize(horizontal: false, vertical: true)
@@ -142,7 +142,7 @@ struct ProfilView: View {
             }
             .accessibilityHidden(true)
 
-            Text("Haklar her gece yarısı yenilenir. Özel maniler yapay zekâ ile yazılır; geleneksel maniler sınırsızdır.")
+            Text("Haklar her gece yarısı yenilenir. Özel maniler yapay zekâ ile yazılır; sandıktaki maniler sınırsızdır.")
                 .font(.caption)
                 .foregroundColor(Theme.nazar.opacity(0.85))
                 .fixedSize(horizontal: false, vertical: true)
@@ -272,8 +272,11 @@ enum LegalTexts {
     **Paket satın aldığında**
     Ödemeyi Apple alır; kart bilgin bize hiç ulaşmaz. Ek hakkını kullandığında sunucumuza Apple'ın imzaladığı satın alma kaydı gönderilir. Sunucu bu kaydın gerçek olduğunu doğrular ve paketten kaç mani kullanıldığını sayar. Bu kayıtta adın ya da e-postan yoktur.
 
-    **Geleneksel maniler**
-    Geleneksel maniler uygulamanın içinde gelir; çekmek için internet gerekmez ve hiçbir yere bilgi gönderilmez.
+    **Sandıktaki maniler**
+    Sandıktaki maniler uygulamanın içinde gelir; çekmek için internet gerekmez ve hiçbir yere bilgi gönderilmez.
+
+    **Yazdığın maniler ve zarflar**
+    Atölyede yazdıkların yalnızca bu telefonda saklanır. Bir zarf gönderdiğinde mani ve yazdığın adlar bağlantının içinde gider; sunucumuza ulaşmaz ve orada saklanmaz. Bağlantıyı alan herkes maniyi okuyabilir.
 
     **Hatırlatma bildirimi**
     Profil'den açarsan telefonun her gün seçtiğin saatte bir hatırlatma gösterir. Bildirim telefonda hazırlanır; bunun için sunucuya bir şey gönderilmez. İstediğin zaman Profil'den kapatabilirsin.
@@ -284,7 +287,7 @@ enum LegalTexts {
 
     static let terms = """
     **Ne sunuyoruz**
-    Tavşan Niyeti, sokaklarda tavşanın zarf çektiği geleneksel niyet geleneğini ve Türk halk manilerini eğlence amacıyla yaşatan bir uygulamadır. Çıkan maniler bir öngörü, tavsiye ya da yönlendirme değildir; sağlık, para, hukuk veya ilişki kararlarını manilere dayandırma.
+    Tavşan Niyeti, mani yazmayı ve sokaklarda tavşanın zarf çektiği eski geleneği eğlence amacıyla yaşatan bir uygulamadır. Uygulamadaki 1.500 mani, halk manisi ölçüsünde yapay zekâ ile yazıldı; derlenmiş halk şiiri değildir. Çıkan maniler bir öngörü, tavsiye ya da yönlendirme değildir; sağlık, para, hukuk veya ilişki kararlarını manilere dayandırma.
 
     **Özel maniler**
     "Özel Kısmet" manileri yapay zekâ ile yazılır ve her zaman yerinde olmayabilir. Uygunsuz bulduğun bir maniyi kartın altındaki "Bildir" bağlantısıyla bize iletebilirsin; inceleyip gerekli önlemi alırız. Günlük özel mani hakkı ücretsizdir ve her gece yarısı yenilenir.

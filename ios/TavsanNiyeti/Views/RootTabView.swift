@@ -3,9 +3,9 @@ import SwiftUI
 /// Sekmeler arası ortak durum: hangi sekme açık, Niyet ekranında hangi kategori seçili
 @MainActor
 final class AppRouter: ObservableObject {
-    enum Tab: Hashable { case niyet, maniler, favoriler, gecmis, profil }
+    enum Tab: Hashable { case atolye, niyet, maniler, defter, profil }
 
-    @Published var tab: Tab = .niyet
+    @Published var tab: Tab = .atolye
     @Published var category: NiyetCategory = .ask
 
     /// Maniler ızgarasından bir kategoriye dokununca Niyet ekranına o kategoriyle dönülür
@@ -18,13 +18,17 @@ final class AppRouter: ObservableObject {
     static let isUITest = ProcessInfo.processInfo.arguments.contains("-UITestMode")
 }
 
-/// Alt gezinme çubuğu: Niyet · Maniler · Favoriler · Geçmiş · Profil
+/// Alt gezinme çubuğu: Atölye · Niyet · Maniler · Defter · Profil
 struct RootTabView: View {
     @StateObject private var router = AppRouter()
     @AppStorage("onboarding_seen_v1") private var onboardingSeen = false
 
     var body: some View {
         TabView(selection: $router.tab) {
+            AtolyeView()
+                .tabItem { Label("Atölye", systemImage: "pencil.and.outline") }
+                .tag(AppRouter.Tab.atolye)
+
             ContentView()
                 .tabItem { Label("Niyet", systemImage: "envelope") }
                 .tag(AppRouter.Tab.niyet)
@@ -33,13 +37,9 @@ struct RootTabView: View {
                 .tabItem { Label("Maniler", systemImage: "book") }
                 .tag(AppRouter.Tab.maniler)
 
-            FavorilerView()
-                .tabItem { Label("Favoriler", systemImage: "heart") }
-                .tag(AppRouter.Tab.favoriler)
-
-            GecmisView()
-                .tabItem { Label("Geçmiş", systemImage: "clock") }
-                .tag(AppRouter.Tab.gecmis)
+            DefterView()
+                .tabItem { Label("Defter", systemImage: "heart.text.square") }
+                .tag(AppRouter.Tab.defter)
 
             ProfilView()
                 .tabItem { Label("Profil", systemImage: "person") }
@@ -76,7 +76,7 @@ struct OnboardingView: View {
                         Text("Hoş geldin")
                             .font(Theme.screenTitle(30))
                             .foregroundColor(Theme.metin)
-                        Text("Sokakların eski geleneği cebinde: tavşan zarf çeker, zarftan sana bir mani çıkar.")
+                        Text("Mani yazmayı öğren, yazdığını tavşanın zarfıyla sevdiğine gönder.")
                             .font(.subheadline)
                             .foregroundColor(Theme.ikincil)
                             .multilineTextAlignment(.center)
@@ -85,24 +85,24 @@ struct OnboardingView: View {
 
                     VStack(alignment: .leading, spacing: 16) {
                         OnboardingRow(
-                            icon: "envelope", tint: Theme.muhur,
-                            title: "Niyet tut, zarfı çek",
-                            text: "Bir kategori seç ve Niyet Çek'e dokun. Tavşan sandıktan senin zarfını çeker."
+                            icon: "pencil.and.outline", tint: Theme.muhur,
+                            title: "Kendi manini yaz",
+                            text: "Atölye heceleri sayar, kafiyeyi denetler, takıldığında kelime önerir."
                         )
                         OnboardingRow(
-                            icon: "sparkles", tint: Theme.nazar,
-                            title: "Özel Kısmet",
-                            text: "Sağ üstteki rozet açıkken tavşan sana yepyeni bir mani yazar. Her gün 3 tane ücretsiz."
+                            icon: "paperplane", tint: Theme.nazar,
+                            title: "Zarfla gönder",
+                            text: "Arkadaşın bağlantıyı açınca tavşan onun için zarfı çeker, içinden senin manin çıkar."
                         )
                         OnboardingRow(
-                            icon: "leaf", tint: Theme.vurgu,
-                            title: "Geleneksel maniler",
-                            text: "Rozete dokunarak geleneksele geç: 1.500 halk manisi, internetsiz ve sınırsız."
+                            icon: "puzzlepiece", tint: Theme.vurgu,
+                            title: "Günün Oyunu",
+                            text: "Her gün beş manide eksik dizeyi bul, serini sürdür."
                         )
                         OnboardingRow(
-                            icon: "books.vertical", tint: Theme.altin,
-                            title: "Mani kütüphanesi",
-                            text: "Maniler sekmesinde 1.500 maniyi oku, kelimeyle ara, sesli dinle. Her gün yeni bir Günün Manisi; widget olarak ana ekranda da."
+                            icon: "envelope", tint: Theme.altin,
+                            title: "Tavşanın sandığı",
+                            text: "Niyet sekmesinde tavşana zarf çektir, Maniler sekmesinde 1.500 maniyi oku ve dinle."
                         )
                     }
                     .padding(18)

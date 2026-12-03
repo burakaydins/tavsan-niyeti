@@ -17,7 +17,7 @@ final class ReadingTracker: ObservableObject {
 
     /// Yalnızca yerel havuzdaki maniler sayılır (kimlikleri "ask-001" gibi kalıcıdır)
     func markRead(_ mani: Mani) {
-        guard mani.source != "ai", !readIDs.contains(mani.id), mani.id.contains("-") else { return }
+        guard mani.source != "ai", mani.source != "user", !readIDs.contains(mani.id), mani.id.contains("-") else { return }
         readIDs.insert(mani.id)
         UserDefaults.standard.set(Array(readIDs), forKey: storageKey)
     }

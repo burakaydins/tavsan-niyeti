@@ -1,6 +1,6 @@
 # 🐇 Tavşan Niyeti — iOS Uygulaması
 
-Geleneksel Türk sokak niyetçiliği kültürünü modern, minimalist ve akıcı bir iOS deneyimine dönüştüren nostaljik bir fal ve mani uygulaması.
+Geleneksel Türk sokak niyetçiliği kültürünü modern, minimalist ve akıcı bir iOS deneyimine dönüştüren nostaljik bir mani yazma uygulaması.
 
 <p align="center">
   <img src="ios/TavsanNiyeti/Assets.xcassets/AppIcon.appiconset/AppIcon.png" width="180" alt="Tavşan Niyeti Logo" style="border-radius: 36px; box-shadow: 0 8px 24px rgba(0,0,0,0.15);" />
@@ -14,7 +14,7 @@ Geleneksel Türk sokak niyetçiliği kültürünü modern, minimalist ve akıcı
 
 ## ✨ Özellikler
 
-- **📜 1.500 Manilik Arşiv:** 15 kategoride (Aşk, Cilve, Hayat, İş, Para, Flört, Tutku, Ayrılık, Dostluk, İhanet, Dedikodu, İtiraf, Mizah, Gece, Motivasyon) 100'er adet, 4 dizeli ve 7 heceli Türkçe mani. Kaynak metinler `content/maniler/` altında; `python3 content/kontrol.py --yaz` denetleyip uygulamanın `maniler.json` dosyasını üretir.
+- **📜 1.500 Manilik Arşiv:** 15 kategoride (Aşk, Cilve, Hayat, İş, Para, Flört, Tutku, Ayrılık, Dostluk, İhanet, Dedikodu, İtiraf, Mizah, Gece, Motivasyon) 100'er adet, 4 dizeli ve 7 heceli, yapay zekâ ile yazılmış Türkçe mani. Kaynak metinler `content/maniler/` altında; `python3 content/kontrol.py --yaz` denetleyip uygulamanın `maniler.json` dosyasını üretir.
 - **⚡️ %100 Çevrimdışı (Offline-First):** İnternet bağlantısı gerektirmeden, metroda veya uçak modunda bile anında niyet çekme.
 - **✨ Canlı Kişiselleştirilmiş Niyetler:** Günlük özel niyet modu ile temaya uygun taptaze maniler.
 - **🎨 Nostaljik Tasarım & Animasyon:** Parşömen dokusu, 3D çevrilen niyet kartı, Osmanlı tarzı kırmızı kabartmalı balmumu mühür damgası ve haptik titreşim geri bildirimi.

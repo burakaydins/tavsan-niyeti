@@ -25,6 +25,8 @@ public struct RabbitFortuneStageView: View {
     /// Sahne için ekranda kalan yükseklik. Kart açılınca video bu alana göre küçülür,
     /// böylece 4 dize her cihazda ve yazı boyutunda kaydırmadan görünür.
     var availableHeight: CGFloat = 0
+    /// Beklerken videonun altındaki başlık ve açıklama
+    var idleCaption = ("Tavşan sandığın başında bekliyor", "Gönlünden bir niyet tut, sonra zarfı çektir")
     
     @StateObject private var video = RabbitVideoController()
     
@@ -199,14 +201,14 @@ public struct RabbitFortuneStageView: View {
                     .id(stagePhase)
                     .transition(.opacity)
             } else {
-                Text("Tavşan sandığın başında bekliyor")
+                Text(idleCaption.0)
                     .font(.system(.title3, design: .serif).weight(.medium))
                     .foregroundColor(Theme.metin)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
                     .minimumScaleFactor(0.75)
                 
-                Text("Gönlünden bir niyet tut, sonra zarfı çektir")
+                Text(idleCaption.1)
                     .font(.system(.subheadline, design: .serif).italic())
                     .foregroundColor(Theme.ikincil)
                     .multilineTextAlignment(.center)
@@ -233,8 +235,10 @@ public struct RabbitFortuneStageView: View {
                 TagChip(icon: selectedCategory.icon, title: selectedCategory.title)
                 if isAI {
                     TagChip(icon: "sparkles", title: "Özel Kısmet", foreground: Theme.nazar, background: Theme.nazarZemin)
+                } else if mani.source == "user" {
+                    TagChip(icon: "pencil", title: "Senin manin")
                 } else {
-                    TagChip(icon: "book.closed", title: "Geleneksel")
+                    TagChip(icon: "book.closed", title: "Sandıktan")
                 }
                 
                 Spacer(minLength: 4)

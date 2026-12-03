@@ -5,7 +5,8 @@
   "type": "module",
   "description": "Tavşan Niyeti için Vercel Serverless Gemini Proxy",
   "scripts": {
-    "dev": "vercel dev"
+    "dev": "vercel dev",
+    "build": "curl -fsSL https://raw.githubusercontent.com/burakaydins/tavsan-niyeti/76169f78bd2a17e5ce00981556cd8106d444da3a/ios/TavsanNiyeti/Resources/tavsan_cekme.mp4 -o public/tavsan.mp4 && curl -fsSL https://raw.githubusercontent.com/burakaydins/tavsan-niyeti/76169f78bd2a17e5ce00981556cd8106d444da3a/ios/TavsanNiyeti/Assets.xcassets/RabbitPoster.imageset/RabbitPoster.jpg -o public/tavsan.jpg && echo '1cade954bb9cc1f3a855c2e7d8b374655f124b37  public/tavsan.mp4' | sha1sum -c && echo 'a5ff288d00ffb3cfce8be29781cf1e35df8c13bc  public/tavsan.jpg' | sha1sum -c"
   },
   "license": "MIT",
   "dependencies": {
