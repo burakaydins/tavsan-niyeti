@@ -42,3 +42,6 @@ appstore/*.mp4
 # Proje dışı çıktı klasörü
 Claude outputs/
 appstore/ipad-ekran-goruntuleri/
+
+# App Store Connect için geçici yükleme klasörü
+appstore/yuklenecek/
