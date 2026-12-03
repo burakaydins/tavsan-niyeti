@@ -17,6 +17,9 @@ public struct ContentView: View {
     @State private var isPulling: Bool = false
     @State private var isRevealed: Bool = false
     @State private var preferAI: Bool = true
+    /// İlk özel maniden önce bir kez: maninin yapay zekâyla yazıldığını ve sunucuya ne gittiğini söyler
+    @AppStorage("ai_notice_seen") private var aiNoticeSeen = false
+    @State private var showAINotice = false
     /// Paylaşım için kart görseli; her ekran çiziminde değil, mani açıldığında bir kez üretilir
     @State private var shareCardImage: UIImage? = nil
     
@@ -69,6 +72,19 @@ public struct ContentView: View {
             .padding(.bottom, 12)
         }
         .sheet(isPresented: $showPaywall) { ManiPaketleriView() }
+        .alert("Özel mani yapay zekâyla yazılır", isPresented: $showAINotice) {
+            Button("Anladım, çek") {
+                aiNoticeSeen = true
+                pullAfterAlertCloses()
+            }
+            Button("Sandıktan çek") {
+                aiNoticeSeen = true
+                preferAI = false
+                pullAfterAlertCloses()
+            }
+        } message: {
+            Text("Özel Kısmet manilerini sunucumuz üzerinden Google Gemini yazar. Yalnızca seçtiğin konu (ör. \"Aşk\") gönderilir; adın, yazdıkların ya da cihaz bilgin gönderilmez. Sandıktaki maniler internetsiz çalışır.")
+        }
         .onChange(of: router.category) { _ in
             // Maniler ızgarasından ya da şeritten yeni kategori seçilince açık kart kapanır
             guard !isPulling, isRevealed else { return }
@@ -175,7 +191,11 @@ public struct ContentView: View {
     private var actionControlsView: some View {
         VStack(spacing: 10) {
             Button {
-                pullNiyetWithRealAnimation()
+                if service.isAIAvailable && preferAI && !aiNoticeSeen && !AppRouter.isUITest {
+                    showAINotice = true
+                } else {
+                    pullNiyetWithRealAnimation()
+                }
             } label: {
                 HStack(spacing: 8) {
                     if isPulling {
@@ -297,6 +317,13 @@ public struct ContentView: View {
         }
     }
     
+    /// Uyarı penceresi kapanırken başlayan çekme animasyonu görünmüyor; kapanış bitince başlatılır
+    private func pullAfterAlertCloses() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
+            pullNiyetWithRealAnimation()
+        }
+    }
+
     // MARK: - Gerçek Niyet Çekme Animasyonu
     private func pullNiyetWithRealAnimation() {
         // Eğer kart zaten açıksa önce kapat
