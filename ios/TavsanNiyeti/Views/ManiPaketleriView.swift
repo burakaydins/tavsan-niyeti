@@ -7,6 +7,7 @@ struct ManiPaketleriView: View {
     @ObservedObject private var quota = QuotaManager.shared
     @Environment(\.dismiss) private var dismiss
     @State private var message: String? = nil
+    @State private var isRestoring = false
 
     var body: some View {
         NavigationStack {
@@ -158,6 +159,19 @@ struct ManiPaketleriView: View {
                 .font(.caption)
                 .foregroundColor(Theme.ikincil)
                 .multilineTextAlignment(.center)
+            Button {
+                Task { await restore() }
+            } label: {
+                if isRestoring {
+                    ProgressView()
+                } else {
+                    Text("Satın alımları geri yükle")
+                }
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundColor(Theme.vurgu)
+            .disabled(isRestoring || store.purchasingID != nil)
+            .padding(.vertical, 4)
             HStack(spacing: 16) {
                 NavigationLink("Kullanım Koşulları") {
                     LegalTextView(title: "Kullanım Koşulları", text: LegalTexts.terms)
@@ -170,6 +184,24 @@ struct ManiPaketleriView: View {
             .foregroundColor(Theme.vurgu)
         }
         .padding(.top, 4)
+    }
+
+    private func restore() async {
+        isRestoring = true
+        let outcome = await store.restore()
+        isRestoring = false
+        withAnimation {
+            switch outcome {
+            case .restored(let credits):
+                message = credits > 0
+                    ? "Satın alımların geri yüklendi: \(credits) ek hakkın var."
+                    : "Geri yüklenecek hak bulunamadı. Haklar iCloud açıkken aynı Apple kimliğinde saklanır."
+            case .cancelled:
+                message = nil
+            case .failed:
+                message = "Geri yükleme tamamlanamadı. İnternet bağlantını kontrol edip tekrar dene."
+            }
+        }
     }
 
     private func buy(_ product: Product) async {

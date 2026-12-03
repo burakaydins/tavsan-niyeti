@@ -128,6 +128,25 @@ public final class PurchaseManager: ObservableObject {
         return true
     }
 
+    public enum RestoreOutcome { case restored(credits: Int), cancelled, failed }
+
+    /// "Satın alımları geri yükle": App Store ile eşitler, yarım kalan işlemleri işler ve
+    /// iCloud'daki paketleri yeniden okur.
+    public func restore() async -> RestoreOutcome {
+        var outcome: RestoreOutcome? = nil
+        do {
+            try await AppStore.sync()
+        } catch StoreKitError.userCancelled {
+            outcome = .cancelled
+        } catch {
+            outcome = .failed
+        }
+        await handleUnfinished()
+        cloud.synchronize()
+        mergeFromCloud()
+        return outcome ?? .restored(credits: extraCredits)
+    }
+
     private func handleUnfinished() async {
         for await result in Transaction.unfinished {
             await handle(result)
