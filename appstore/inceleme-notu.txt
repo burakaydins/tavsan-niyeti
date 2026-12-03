@@ -1,4 +1,4 @@
-CHANGES IN BUILD 1.0 (5), in response to Guideline 4.2 (Minimum Functionality):
+CHANGES IN BUILD 1.0 (6), in response to Guideline 4.2 (Minimum Functionality):
 The app is no longer centered on reading content. It now opens on a writing tool, where people create something of their own and send it to someone.
 - Mani Workshop (Atölye, first tab): write your own "mani", the Turkish four-line folk verse form (7 syllables per line, a-a-b-a rhyme). While you type, the app counts syllables, checks the rhyme and suggests rhyming words. Works offline.
 - Send in an envelope: the finished poem becomes a link. The recipient opens it in any browser, without the app; the rabbit pulls an envelope and the poem appears. It can also be shared as an image.
@@ -13,7 +13,7 @@ TRY IT IN ONE MINUTE (the app is in Turkish)
 4. Tap the red button "Kaydet ve zarfa koy" (Save and put in envelope), then "Önizle" (Preview) or "Zarfı gönder" (Send).
 
 1. PURPOSE AND AUDIENCE
-Tavşan Niyeti helps Turkish speakers write manis, a traditional verse form, and send them to friends in a playful way taken from a Turkish street tradition, where a rabbit picks an envelope. Entertainment only; no predictions or advice (stated in the onboarding and the Terms).
+Tavşan Niyeti helps Turkish speakers write manis, a traditional verse form, and send them to friends in a playful way taken from a Turkish street tradition, where a rabbit picks an envelope. Entertainment only; no predictions or advice (stated in onboarding and Terms).
 
 2. HOW TO USE THE APP
 - No account, login or sign-in.
@@ -21,20 +21,20 @@ Tavşan Niyeti helps Turkish speakers write manis, a traditional verse form, and
 - Niyet: pick a category, tap "Niyet Çek"; the rabbit pulls an envelope with a mani. The badge at the top right ("3/3") switches between "Özel Kısmet" (a new mani written by AI on request, 3 free per day) and "Sandıktan" (the 1,500 bundled manis, unlimited, offline).
 - Maniler: library with search, reading progress, read aloud and the mani of the day (also a home screen widget).
 - Defter: favorites and history. Profil: credits, daily reminder, privacy policy, terms, support.
-- Paid content: two consumable In-App Purchases, "10 Özel Mani" and "30 Özel Mani", from Profil > "Özel mani paketi al", or the "Paket al" link when the free AI manis are used up. Each credit gives one extra AI-written mani. No subscriptions.
+- Paid content: two consumable In-App Purchases, "10 Özel Mani" and "30 Özel Mani", from Profil > "Özel mani paketi al", or the "Paket al" link when the free AI manis are used up. Each credit gives one extra AI-written mani. No subscriptions. "Satın alımları geri yükle" (Restore Purchases) is on the same page.
 - Reporting: every mani written on request by AI has a "Bildir" link that emails us the text.
 - Poems people write stay on their device. There is no public feed and no messaging inside the app; a person sends a poem through the iOS share sheet. The poem travels in the link itself (URL fragment) and is not stored on our server.
 
 3. EXTERNAL SERVICES
-- Google Gemini API: writes the "Özel Kısmet" manis, called only from our own server (Vercel serverless function); the app sends only the chosen category, no personal data.
+- Google Gemini API: writes the "Özel Kısmet" manis, called only from our own server (Vercel serverless function); the app sends only the chosen category, no personal data. A one-time notice names Gemini before the first AI mani.
 - Vercel: hosts that server, the envelope page and the privacy/terms/support pages.
-- Upstash Redis: daily request limits and used pack credits (IP kept at most two days; Apple transaction ID).
+- Upstash Redis: daily request limits and used pack credits (IP kept max two days; Apple transaction ID).
 - Apple StoreKit 2 and App Store Server Library: In-App Purchases; the server verifies Apple-signed transactions.
 - iCloud key-value storage: keeps purchased credits on the user's own iCloud.
 No analytics, ads, tracking or third-party sign-in.
 
 4. REGIONAL DIFFERENCES
-None. The app works the same in every country where it is available. All content is in Turkish. Not distributed in the EU or China mainland.
+None. All content is in Turkish. Not distributed in the EU or China mainland.
 
 5. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
 Not a regulated industry. The 1,500 bundled manis were written with AI for this app; they are not taken from published collections. The rabbit illustrations and video were created for this app and are owned by us.
