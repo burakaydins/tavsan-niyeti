@@ -45,3 +45,15 @@ appstore/ipad-ekran-goruntuleri/
 
 # App Store Connect için geçici yükleme klasörü
 appstore/yuklenecek/
+
+# Ek güvenlik: anahtar, sertifika ve ortam dosyaları asla depoya girmez
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+AuthKey_*
+.vercel/
